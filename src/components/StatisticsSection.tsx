@@ -7,12 +7,19 @@ import { STATISTICS } from '../data/restaurantData';
 interface StatisticsSectionProps {
   onOpenMenus?: () => void;
   onOpenGoingTo?: () => void;
+  categoryCount?: number;
 }
 
 export const StatisticsSection: React.FC<StatisticsSectionProps> = ({
   onOpenMenus,
   onOpenGoingTo,
+  categoryCount,
 }) => {
+  const stats = STATISTICS.map((stat, idx) =>
+    idx === 2 && typeof categoryCount === 'number'
+      ? { ...stat, value: String(categoryCount) }
+      : stat
+  );
   const router = useRouter();
   const googleReviewsUrl = 'https://www.google.com/maps/place/ADIPOZHI+FAMILY+RESTAURANT/@8.2004001,77.3013765,17z/data=!3m1!4b1!4m6!3m5!1s0x3b04f9f8178ae3dd:0xf4d52f55155a3a3b!8m2!3d8.2004001!4d77.3039514!16s%2Fg%2F11w2_3m_78';
 
@@ -22,7 +29,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({
       case 1: // 284 Google Reviews
         window.open(googleReviewsUrl, '_blank', 'noopener,noreferrer');
         break;
-      case 2: // 21 Menu Categories
+      case 2: // 22 Menu Categories
         if (onOpenMenus) {
           onOpenMenus();
         } else {
@@ -57,7 +64,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 items-center justify-center">
-          {STATISTICS.map((stat, idx) => {
+          {stats.map((stat, idx) => {
             return (
               <motion.div
                 key={idx}
@@ -101,7 +108,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({
                     idx === 0 || idx === 1 
                       ? 'Read Google Reviews on Google Maps'
                       : idx === 2 
-                        ? 'Explore All 21 Menu Categories'
+                        ? `Explore All ${categoryCount ?? 22} Menu Categories`
                         : 'View Location & Directions on Map'
                   }
                 >

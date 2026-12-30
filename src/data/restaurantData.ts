@@ -45,8 +45,8 @@ export const BANNER_MESSAGES = [
   },
   {
     icon: 'sparkles',
-    text: '👑 NEW LAUNCH: Royal Chicken Maharaja Special!',
-    sub: 'Crispy glazed chicken encrusted with roasted nuts & fresh herbs'
+    text: '👑 SPECIAL ITEMS: Chicken Maharaja, 555 Chicken & Poricha Kozhi!',
+    sub: 'Signature chef specials & Adipozhi Special Tikka served hot'
   },
   {
     icon: 'biryani',
@@ -55,8 +55,8 @@ export const BANNER_MESSAGES = [
   },
   {
     icon: 'flame',
-    text: '🔥 Arabian Al-Faham, Peri Peri & Bun Parotta Daily',
-    sub: 'Hot charcoal grills & juicy tikkas served fresh'
+    text: '🔥 Arabian Al-Faham, Shawarma & Kothu Parotta Daily',
+    sub: 'Hot charcoal grills, fresh rolls & juicy tikkas served fresh'
   },
   {
     icon: 'phone',
@@ -86,11 +86,11 @@ export const DAILY_PLEASURES: DailyPleasure[] = [
     accent: '#f8efdc'
   },
   {
-    id: 'bun-parotta',
-    title: 'Bun Parotta & Kothu',
-    headline: 'Puffed golden bun parottas and fiery chicken/mutton/beef kothu parotta beaten on hot tawa.',
+    id: 'nool-parotta',
+    title: 'Nool Parotta & Kothu',
+    headline: 'Delicate flaky nool parottas and fiery chicken, mutton, and beef kothu parotta beaten on hot tawa.',
     schedule: 'Daily from 6:00 PM to 11:00 PM',
-    image: '/menu 16-21/PAROTTA VARIETIES/Bun Parotta Top Down.jpg',
+    image: '/menu 16-21/PAROTTA VARIETIES/Steaming Nool Parotta Feast at Adipozhi.png',
     color: '#9e2a2b',
     accent: '#f8efdc'
   },
@@ -226,7 +226,7 @@ export const SCHEDULE_DATA: ScheduleDay[] = [
 ];
 
 export const MENU_CATEGORIES = [
-  { id: 'all', name: 'All Dishes (21 Categories)' },
+  { id: 'all', name: 'All Dishes (22 Categories)' },
   { id: 'soups', name: '1. Soups' },
   { id: 'egg-special', name: '2. Egg Special' },
   { id: 'veg-starters', name: '3. Veg Starters' },
@@ -243,22 +243,23 @@ export const MENU_CATEGORIES = [
   { id: 'indian-gravy', name: '14. Indian Gravy & Masala' },
   { id: 'chinese-rice-noodles', name: '15. Chinese Rice / Noodles' },
   { id: 'indian-breads', name: '16. Indian Breads' },
-  { id: 'dosa-varieties', name: '17. Dosa Varieties' },
+  { id: 'special-items', name: '17. Special Items' },
   { id: 'parotta-varieties', name: '18. Parotta Varieties' },
-  { id: 'fresh-juice', name: '19. Fresh Juice' },
-  { id: 'mojitos', name: '20. Mojito' },
-  { id: 'ice-creams', name: '21. Ice Creams' }
+  { id: 'shawarma', name: '19. Shawarma' },
+  { id: 'fresh-juice', name: '20. Fresh Juice' },
+  { id: 'mojitos', name: '21. Mojito' },
+  { id: 'ice-creams', name: '22. Ice Creams' }
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // 1. SOUPS — Veg
+  // 1. SOUPS
   {
     id: 'soup-veg-clear',
     name: 'Veg Clear Soup',
     category: 'soups',
     subCategory: 'Veg',
     price: 60,
-    description: 'Delicate light vegetable broth simmered with chopped carrots, beans, and fresh herbs.',
+    description: 'Light clear vegetable broth, clean and soothing.',
     image: '/adipoo rest/Soup/veg/Steaming Adipozhi Vegetable Soup.png',
     tags: ['Vegetarian', 'Healthy'],
     isVeg: true
@@ -269,10 +270,21 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'soups',
     subCategory: 'Veg',
     price: 80,
-    description: 'Tangy and spicy thick vegetable soup with shredded cabbage, carrots, and chilli-vinegar kick.',
+    description: 'Tangy, spicy vegetable soup with bold flavours.',
     image: '/adipoo rest/Soup/veg/Steaming Adipozhi Hot and Sour Soup.png',
     tags: ['Vegetarian', 'Spicy'],
     isVeg: true
+  },
+  {
+    id: 'soup-hot-sour-chicken',
+    name: 'Hot & Sour Chicken Soup',
+    category: 'soups',
+    subCategory: 'Non-Veg',
+    price: 100,
+    description: 'Tangy, spicy chicken soup with bold flavours.',
+    image: '/adipoo rest/Soup/non-veg/Steaming Hot and Sour Chicken Soup.png',
+    tags: ['Popular', 'Spicy'],
+    isVeg: false
   },
   {
     id: 'soup-sweet-corn-veg',
@@ -280,23 +292,10 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'soups',
     subCategory: 'Veg',
     price: 80,
-    description: 'Creamy golden sweet corn kernels simmered with tender garden vegetables and white pepper.',
+    description: 'Sweet corn soup with tender vegetables.',
     image: '/adipoo rest/Soup/veg/Steaming Sweet Corn Soup at Adipozhi.png',
     tags: ['Vegetarian'],
     isVeg: true
-  },
-
-  // 1. SOUPS — Non-Veg
-  {
-    id: 'soup-hot-sour-chicken',
-    name: 'Hot & Sour Chicken Soup',
-    category: 'soups',
-    subCategory: 'Non-Veg',
-    price: 100,
-    description: 'Shredded chicken and egg ribbons in a rich, peppery, dark spicy broth.',
-    image: '/adipoo rest/Soup/non-veg/Steaming Hot and Sour Chicken Soup.png',
-    tags: ['Popular', 'Spicy'],
-    isVeg: false
   },
   {
     id: 'soup-sweet-corn-chicken',
@@ -304,7 +303,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'soups',
     subCategory: 'Non-Veg',
     price: 100,
-    description: 'Silky sweet corn soup with tender chicken shreds and cracked pepper.',
+    description: 'Sweet corn soup with tender chicken pieces.',
     image: '/adipoo rest/Soup/non-veg/Steaming Chicken Corn Soup at Adipozhi.png',
     tags: ['Popular'],
     isVeg: false
@@ -315,7 +314,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'soups',
     subCategory: 'Non-Veg',
     price: 140,
-    description: 'Spicy Indo-Chinese chicken soup topped with crispy golden fried noodles and fresh coriander.',
+    description: 'Spicy chicken Manchow soup with crispy noodles.',
     image: '/adipoo rest/Soup/non-veg/Steaming Chicken Manchow Soup at Adipozhi.png',
     tags: ['Chef Pick', 'Spicy'],
     isVeg: false
@@ -327,39 +326,9 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Boiled Egg',
     category: 'egg-special',
     price: 15,
-    description: 'Fresh farm egg perfectly hard-boiled, served with black pepper and salt.',
+    description: 'Plain boiled egg, simple and protein-rich.',
     image: '/adipoo rest/Egg/Spiced Eggs with Adipozhi Rose Backdrop.png',
     tags: ['Healthy'],
-    isVeg: false
-  },
-  {
-    id: 'egg-omelette',
-    name: 'Omelette',
-    category: 'egg-special',
-    price: 25,
-    description: 'Fluffy golden omelette beaten with finely chopped onions, green chillies, and curry leaves.',
-    image: '/adipoo rest/Egg/AdipoZhi Golden Herb Omelette.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
-    id: 'egg-podi-mass',
-    name: 'Podi Mass',
-    category: 'egg-special',
-    price: 50,
-    description: 'Authentic Tamil Nadu style spicy egg scramble roasted on tawa with onions, curry leaves, and crushed pepper.',
-    image: '/images/food/podi-mass.jpg',
-    tags: ['Chef Pick', 'Popular'],
-    isVeg: false
-  },
-  {
-    id: 'egg-kalakki',
-    name: 'Kalakki',
-    category: 'egg-special',
-    price: 20,
-    description: 'Famous Madurai-style soft, runny, gravy-infused egg pocket prepared on a sizzling hot tawa.',
-    image: '/adipoo rest/Egg/Adipozhi Kalakki Feast.jpg',
-    tags: ['Specialty', 'Popular'],
     isVeg: false
   },
   {
@@ -367,9 +336,19 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Egg Mass',
     category: 'egg-special',
     price: 50,
-    description: 'Juicy, aromatic egg scramble tossed in secret Adipozhi salna gravy and roasted spices.',
+    description: 'Spicy egg masala in rich onion gravy.',
     image: '/images/food/egg-mass.jpg',
     tags: ['Chef Pick'],
+    isVeg: false
+  },
+  {
+    id: 'egg-omelette',
+    name: 'Omelette',
+    category: 'egg-special',
+    price: 25,
+    description: 'Fluffy omelette made with lightly seasoned eggs.',
+    image: '/adipoo rest/Egg/AdipoZhi Golden Herb Omelette.png',
+    tags: ['Popular'],
     isVeg: false
   },
   {
@@ -377,9 +356,19 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Half Boil',
     category: 'egg-special',
     price: 20,
-    description: 'Sunny-side up fried egg with a luscious runny yolk dusted with freshly ground Tellicherry pepper.',
+    description: 'Half-boiled egg with soft, runny centre.',
     image: '/adipoo rest/Egg/Spiced Runny Eggs at Adipozhi.png',
     tags: [],
+    isVeg: false
+  },
+  {
+    id: 'egg-podi-mass',
+    name: 'Podi Mass',
+    category: 'egg-special',
+    price: 50,
+    description: 'Spicy podi egg masala, bold and aromatic.',
+    image: '/images/food/podi-mass.jpg',
+    tags: ['Chef Pick', 'Popular'],
     isVeg: false
   },
   {
@@ -387,9 +376,19 @@ export const MENU_ITEMS: MenuItem[] = [
     name: 'Full Boil',
     category: 'egg-special',
     price: 20,
-    description: 'Both sides gently seared fried egg with fully cooked yolk and crisp edges.',
+    description: 'Fully boiled egg, firm, simple, protein-rich.',
     image: '/adipoo rest/Egg/Spiced Eggs with Adipozhi Rose Backdrop.png',
     tags: [],
+    isVeg: false
+  },
+  {
+    id: 'egg-kalakki',
+    name: 'Kalakki',
+    category: 'egg-special',
+    price: 20,
+    description: 'Soft kalakki egg, creamy, spicy, and silky.',
+    image: '/adipoo rest/Egg/Adipozhi Kalakki Feast.jpg',
+    tags: ['Specialty', 'Popular'],
     isVeg: false
   },
 
@@ -405,42 +404,22 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
-    id: 'veg-mushroom-65',
-    name: 'Mushroom 65',
-    category: 'veg-starters',
-    price: 140,
-    description: 'Fresh juicy button mushrooms tossed in spiced batter and fried to crunchy perfection.',
-    image: '/adipoo rest/veg started/Spicy Mushroom 65 at Adipozhi.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'veg-paneer-65',
-    name: 'Paneer 65',
-    category: 'veg-starters',
-    price: 170,
-    description: 'Soft malai paneer cubes infused with spiced yoghurt batter, roasted curry leaves, and green chillies.',
-    image: '/adipoo rest/veg started/Spicy Paneer 65 at Adipozhi.png',
-    tags: ['Chef Pick', 'Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'veg-gobi-pepper-fry',
-    name: 'Gobi Pepper Fry',
-    category: 'veg-starters',
-    price: 160,
-    description: 'Wok-tossed cauliflower with crushed black Tellicherry pepper, onions, and curry leaves.',
-    image: '/adipoo rest/veg started/Spicy Gobi Pepper Fry Feast.png',
-    tags: ['Spicy', 'Vegetarian'],
-    isVeg: true
-  },
-  {
     id: 'veg-gobi-manchurian-dry',
     name: 'Gobi Manchurian Dry',
     category: 'veg-starters',
     price: 160,
     description: 'Crispy cauliflower tossed in Indo-Chinese dark soy, garlic, spring onions, and green chillies.',
     image: '/adipoo rest/veg started/Glistening Gobi Manchurian with Red Floral Branding.png',
+    tags: ['Vegetarian'],
+    isVeg: true
+  },
+  {
+    id: 'veg-mushroom-65',
+    name: 'Mushroom 65',
+    category: 'veg-starters',
+    price: 140,
+    description: 'Fresh juicy button mushrooms tossed in spiced batter and fried to crunchy perfection.',
+    image: '/adipoo rest/veg started/Spicy Mushroom 65 at Adipozhi.png',
     tags: ['Vegetarian'],
     isVeg: true
   },
@@ -455,6 +434,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'veg-paneer-65',
+    name: 'Paneer 65',
+    category: 'veg-starters',
+    price: 170,
+    description: 'Soft malai paneer cubes infused with spiced yoghurt batter, roasted curry leaves, and green chillies.',
+    image: '/adipoo rest/veg started/Spicy Paneer 65 at Adipozhi.png',
+    tags: ['Chef Pick', 'Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'veg-french-fries',
     name: 'French Fries',
     category: 'veg-starters',
@@ -464,18 +453,18 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Vegetarian', 'Kids Favorite'],
     isVeg: true
   },
+  {
+    id: 'veg-gobi-pepper-fry',
+    name: 'Gobi Pepper Fry',
+    category: 'veg-starters',
+    price: 160,
+    description: 'Wok-tossed cauliflower with crushed black Tellicherry pepper, onions, and curry leaves.',
+    image: '/adipoo rest/veg started/Spicy Gobi Pepper Fry Feast.png',
+    tags: ['Spicy', 'Vegetarian'],
+    isVeg: true
+  },
 
   // 4. NON-VEG STARTERS — CHICKEN
-  {
-    id: 'chk-maharaja',
-    name: 'Chicken Maharaja',
-    category: 'chicken-starters',
-    price: 270,
-    description: 'Royal signature delicacy of succulent crispy fried chicken tossed in chef’s secret spiced glaze, encrusted with crushed roasted nuts, cilantro, and served on crisp garden greens.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Chicken Maharaja Feast.jpg',
-    tags: ['New', 'Chef Special', 'Bestseller'],
-    isVeg: false
-  },
   {
     id: 'chk-65-bone-boneless',
     name: 'Chicken 65 B / B.L',
@@ -492,66 +481,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
-    id: 'chk-kaadai-65',
-    name: 'Kaadai 65',
-    category: 'chicken-starters',
-    price: 160,
-    description: 'Tender whole quail marinated in authentic southern masala and fried until crisp and juicy.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Kaadai 65 with Curry Leaves.png',
-    tags: ['Specialty'],
-    isVeg: false
-  },
-  {
-    id: 'chk-lollipop',
-    name: 'Chicken Lollipop',
-    category: 'chicken-starters',
-    price: 200,
-    description: 'Succulent chicken winglets frenched, seasoned in spicy batter, and fried with hot garlic sauce.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Chicken Lollipop Feast.png',
-    tags: ['Kids Favorite', 'Popular'],
-    isVeg: false
-  },
-  {
-    id: 'chk-chukka',
-    name: 'Chicken Chukka',
-    category: 'chicken-starters',
-    price: 170,
-    description: 'Dry roasted chicken with shallots, curry leaves, and freshly hand-pounded Chettinadu spices.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Chicken Chukka at Adipozhi.png',
-    tags: ['Chef Pick', 'Spicy'],
-    isVeg: false
-  },
-  {
-    id: 'chk-kaadai-chukka',
-    name: 'Kaadai Chukka',
-    category: 'chicken-starters',
-    price: 185,
-    description: 'Country quail tossed on high flame with roasted coconut, black pepper, and small onions.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Kaadai Chukka at Adipozhi.png',
-    tags: ['Specialty'],
-    isVeg: false
-  },
-  {
-    id: 'chk-nattukozhi-chukka',
-    name: 'Nattukozhi Chukka',
-    category: 'chicken-starters',
-    price: 210,
-    description: 'Authentic country chicken roasted dry with native spices, black pepper, and gingelly oil.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Nattukozhi Chukka Feast.png',
-    tags: ['Authentic Country', 'Chef Pick'],
-    isVeg: false
-  },
-  {
-    id: 'chk-chilly-dry',
-    name: 'Chilly Chicken Dry',
-    category: 'chicken-starters',
-    price: 230,
-    description: 'Indo-Chinese style crispy chicken pieces wok-tossed with capsicum, onions, and green chillies.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Spicy Chilli Chicken Feast.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
     id: 'chk-manchurian-dry',
     name: 'Chicken Manchurian Dry',
     category: 'chicken-starters',
@@ -559,6 +488,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Crispy fried chicken cubes tossed in ginger-garlic sauce, dark soy, and spring onions.',
     image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Gourmet Chicken Manchurian Dry.png',
     tags: [],
+    isVeg: false
+  },
+  {
+    id: 'chk-kaadai-65',
+    name: 'Kaadai 65',
+    category: 'chicken-starters',
+    price: 160,
+    description: 'Tender whole quail marinated in authentic southern masala and fried until crisp and juicy.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Kaadai 65 with Curry Leaves.png',
+    tags: ['Specialty'],
     isVeg: false
   },
   {
@@ -572,6 +511,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'chk-lollipop',
+    name: 'Chicken Lollipop',
+    category: 'chicken-starters',
+    price: 200,
+    description: 'Succulent chicken winglets frenched, seasoned in spicy batter, and fried with hot garlic sauce.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Chicken Lollipop Feast.png',
+    tags: ['Kids Favorite', 'Popular'],
+    isVeg: false
+  },
+  {
     id: 'chk-ginger-dry',
     name: 'Ginger Chicken Dry',
     category: 'chicken-starters',
@@ -579,6 +528,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Tender chicken tossed with julienned fresh ginger, spring onions, and a hint of sweetness.',
     image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Ginger Chicken with Adipozhi Branding.png',
     tags: [],
+    isVeg: false
+  },
+  {
+    id: 'chk-chukka',
+    name: 'Chicken Chukka',
+    category: 'chicken-starters',
+    price: 170,
+    description: 'Dry roasted chicken with shallots, curry leaves, and freshly hand-pounded Chettinadu spices.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Chicken Chukka at Adipozhi.png',
+    tags: ['Chef Pick', 'Spicy'],
     isVeg: false
   },
   {
@@ -592,6 +551,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'chk-kaadai-chukka',
+    name: 'Kaadai Chukka',
+    category: 'chicken-starters',
+    price: 185,
+    description: 'Country quail tossed on high flame with roasted coconut, black pepper, and small onions.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Kaadai Chukka at Adipozhi.png',
+    tags: ['Specialty'],
+    isVeg: false
+  },
+  {
     id: 'chk-lemon',
     name: 'Lemon Chicken',
     category: 'chicken-starters',
@@ -599,6 +568,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Zesty crispy chicken glazed with freshly squeezed lemon juice, garlic, and fresh green herbs.',
     image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Crispy Lemon Chicken Feast.png',
     tags: [],
+    isVeg: false
+  },
+  {
+    id: 'chk-chilly-dry',
+    name: 'Chilly Chicken Dry',
+    category: 'chicken-starters',
+    price: 230,
+    description: 'Indo-Chinese style crispy chicken pieces wok-tossed with capsicum, onions, and green chillies.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Spicy Chilli Chicken Feast.png',
+    tags: ['Popular'],
     isVeg: false
   },
   {
@@ -624,16 +603,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
-    id: 'mut-varutha-kari',
-    name: 'Mutton Varutha Kari',
-    category: 'mutton-starters',
-    price: 290,
-    description: 'Deep-fried marinated mutton cubes tossed in roasted coconut and southern aromatic masala.',
-    image: '/adipoo rest/NON-VEG STARTERS - MUTTON/Spicy Mutton Fry at Adipozhi.png',
-    tags: ['Authentic Tamil'],
-    isVeg: false
-  },
-  {
     id: 'mut-kola-urundai',
     name: 'Mutton Kola Urundai — 2 Pcs',
     category: 'mutton-starters',
@@ -642,6 +611,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Famous Chettinadu minced mutton spiced meatballs deep-fried until crisp outside and melt-in-mouth inside.',
     image: '/adipoo rest/NON-VEG STARTERS - MUTTON/Crispy Mutton Kofta at Adipozhi.png',
     tags: ['Chettinadu Heritage', 'Popular'],
+    isVeg: false
+  },
+  {
+    id: 'mut-varutha-kari',
+    name: 'Mutton Varutha Kari',
+    category: 'mutton-starters',
+    price: 290,
+    description: 'Deep-fried marinated mutton cubes tossed in roasted coconut and southern aromatic masala.',
+    image: '/adipoo rest/NON-VEG STARTERS - MUTTON/Spicy Mutton Fry at Adipozhi.png',
+    tags: ['Authentic Tamil'],
     isVeg: false
   },
 
@@ -679,36 +658,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
-    id: 'sea-prawn-pepper-fry',
-    name: 'Prawn Pepper Fry',
-    category: 'seafood-starters',
-    price: 260,
-    description: 'Plump juicy prawns wok-roasted with freshly cracked black pepper, onions, and curry leaves.',
-    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Spicy Pepper Prawns at Adipozhi.png',
-    tags: ['Chef Pick', 'Spicy'],
-    isVeg: false
-  },
-  {
-    id: 'sea-fish-finger',
-    name: 'Fish Finger',
-    category: 'seafood-starters',
-    price: 210,
-    description: 'Crispy breaded boneless fish fillets served with lime wedges and creamy dipping sauce.',
-    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Crispy Fish Fingers with Herb Dip.png',
-    tags: ['Kids Favorite'],
-    isVeg: false
-  },
-  {
-    id: 'sea-crab-lollipop',
-    name: 'Crab Lollipop',
-    category: 'seafood-starters',
-    price: 230,
-    description: 'Minced fresh sea crab meat molded on claws with herbs, spices, and fried till crunchy.',
-    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Crispy Crab Lollipops at Adipozhi.png',
-    tags: ['Specialty'],
-    isVeg: false
-  },
-  {
     id: 'sea-nethili-fry',
     name: 'Nethili Fish Fry',
     category: 'seafood-starters',
@@ -716,6 +665,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Crisp whole anchovy fish marinated in spicy coastal masala and flash-fried with curry leaves.',
     image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Spicy Nethili Fry at Adipozhi.png',
     tags: ['Bestseller', 'Authentic Coastal'],
+    isVeg: false
+  },
+  {
+    id: 'sea-prawn-pepper-fry',
+    name: 'Prawn Pepper Fry',
+    category: 'seafood-starters',
+    price: 260,
+    description: 'Plump juicy prawns wok-roasted with freshly cracked black pepper, onions, and curry leaves.',
+    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Spicy Pepper Prawns at Adipozhi.png',
+    tags: ['Chef Pick', 'Spicy'],
     isVeg: false
   },
   {
@@ -731,6 +690,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'sea-fish-finger',
+    name: 'Fish Finger',
+    category: 'seafood-starters',
+    price: 210,
+    description: 'Crispy breaded boneless fish fillets served with lime wedges and creamy dipping sauce.',
+    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Crispy Fish Fingers with Herb Dip.png',
+    tags: ['Kids Favorite'],
+    isVeg: false
+  },
+  {
     id: 'sea-fish-tawa-fry',
     name: 'Fish Tawa Fry',
     category: 'seafood-starters',
@@ -740,6 +709,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Fresh sliced sea fish steak coated in red masala and pan-seared over a smoking tawa.',
     image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Adipozhi Spiced Fish Tawa Fry.png',
     tags: ['Seasonal Catch', 'Popular'],
+    isVeg: false
+  },
+  {
+    id: 'sea-crab-lollipop',
+    name: 'Crab Lollipop',
+    category: 'seafood-starters',
+    price: 230,
+    description: 'Minced fresh sea crab meat molded on claws with herbs, spices, and fried till crunchy.',
+    image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Crispy Crab Lollipops at Adipozhi.png',
+    tags: ['Specialty'],
     isVeg: false
   },
   {
@@ -773,51 +752,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
-    id: 'ara-grill-pepper-h-f',
-    name: 'Grill Pepper H / F',
-    category: 'arabian-starters',
-    price: 280,
-    priceDisplay: '₹280 / ₹540',
-    priceVariants: [
-      { label: 'Half (H)', price: 280 },
-      { label: 'Full (F)', price: 540 }
-    ],
-    description: 'Charcoal-grilled chicken coated with aromatic black pepper rub and spicy garlic glaze.',
-    image: '/images/food/pepper-grill.jpg',
-    tags: ['Spicy', 'Charcoal Grill'],
-    isVeg: false
-  },
-  {
-    id: 'ara-alfaham-h-f',
-    name: 'Al-Faham H / F',
-    category: 'arabian-starters',
-    price: 260,
-    priceDisplay: '₹260 / ₹500',
-    priceVariants: [
-      { label: 'Half (H)', price: 260 },
-      { label: 'Full (F)', price: 500 }
-    ],
-    description: 'Middle Eastern coal-smoked Al-Faham chicken marinated in Arabic spice blend, lemon, and olive oil.',
-    image: '/images/food/al-fam-chicken.jpg',
-    tags: ['Authentic Arabian', 'Chef Pick'],
-    isVeg: false
-  },
-  {
-    id: 'ara-peri-peri-alfaham-h-f',
-    name: 'Peri Peri Al-Faham H / F',
-    category: 'arabian-starters',
-    price: 280,
-    priceDisplay: '₹280 / ₹540',
-    priceVariants: [
-      { label: 'Half (H)', price: 280 },
-      { label: 'Full (F)', price: 540 }
-    ],
-    description: 'Juicy Al-Faham chicken drenched in fiery African bird’s eye peri peri sauce and smoked over coals.',
-    image: '/images/food/al-fam-chicken.jpg',
-    tags: ['Spicy', 'Crowd Favorite'],
-    isVeg: false
-  },
-  {
     id: 'ara-tandoori-q-h-f',
     name: 'Tandoori Q / H / F',
     category: 'arabian-starters',
@@ -831,6 +765,21 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Classic clay tandoor roasted chicken in hung curd, Kashmiri chilli, and tandoori garam masala.',
     image: '/images/food/tandoori-chicken.jpg',
     tags: ['Clay Oven', 'Popular'],
+    isVeg: false
+  },
+  {
+    id: 'ara-grill-pepper-h-f',
+    name: 'Grill Pepper H / F',
+    category: 'arabian-starters',
+    price: 280,
+    priceDisplay: '₹280 / ₹540',
+    priceVariants: [
+      { label: 'Half (H)', price: 280 },
+      { label: 'Full (F)', price: 540 }
+    ],
+    description: 'Charcoal-grilled chicken coated with aromatic black pepper rub and spicy garlic glaze.',
+    image: '/images/food/pepper-grill.jpg',
+    tags: ['Spicy', 'Charcoal Grill'],
     isVeg: false
   },
   {
@@ -850,6 +799,21 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'ara-alfaham-h-f',
+    name: 'Al-Faham H / F',
+    category: 'arabian-starters',
+    price: 260,
+    priceDisplay: '₹260 / ₹500',
+    priceVariants: [
+      { label: 'Half (H)', price: 260 },
+      { label: 'Full (F)', price: 500 }
+    ],
+    description: 'Middle Eastern coal-smoked Al-Faham chicken marinated in Arabic spice blend, lemon, and olive oil.',
+    image: '/images/food/al-fam-chicken.jpg',
+    tags: ['Authentic Arabian', 'Chef Pick'],
+    isVeg: false
+  },
+  {
     id: 'ara-bbq-pepper-q-h-f',
     name: 'BBQ Pepper Q / H / F',
     category: 'arabian-starters',
@@ -863,6 +827,21 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Spicy pepper-infused barbecue chicken with caramelized crust and deep smoky flavor.',
     image: '/adipoo rest/ARABIAN STARTERS/Pepper-Glazed Chicken Feast.png',
     tags: ['Spicy BBQ'],
+    isVeg: false
+  },
+  {
+    id: 'ara-peri-peri-alfaham-h-f',
+    name: 'Peri Peri Al-Faham H / F',
+    category: 'arabian-starters',
+    price: 280,
+    priceDisplay: '₹280 / ₹540',
+    priceVariants: [
+      { label: 'Half (H)', price: 280 },
+      { label: 'Full (F)', price: 540 }
+    ],
+    description: 'Juicy Al-Faham chicken drenched in fiery African bird’s eye peri peri sauce and smoked over coals.',
+    image: '/images/food/al-fam-chicken.jpg',
+    tags: ['Spicy', 'Crowd Favorite'],
     isVeg: false
   },
   {
@@ -890,36 +869,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
-    id: 'tikka-chicken',
-    name: 'Chicken Tikka',
-    category: 'arabian-spicy',
-    price: 220,
-    description: 'Boneless tender chicken morsels marinated in spiced yoghurt and chargrilled on iron skewers.',
-    image: '/adipoo rest/ARABIAN SPICY\'S/Adipozhi Tandoori Chicken Tikka Feast.png',
-    tags: ['Bestseller'],
-    isVeg: false
-  },
-  {
-    id: 'tikka-hariyali',
-    name: 'Hariyali Kabab',
-    category: 'arabian-spicy',
-    price: 260,
-    description: 'Chicken pieces marinated in mint, coriander, spinach, and green chillies, cooked in tandoor.',
-    image: '/adipoo rest/ARABIAN SPICY\'S/Steaming Hariyali Kabab Feast.png',
-    tags: ['Fresh Herbs', 'Chef Pick'],
-    isVeg: false
-  },
-  {
-    id: 'tikka-kalimirich',
-    name: 'Kalimirich Tikka',
-    category: 'arabian-spicy',
-    price: 260,
-    description: 'Creamy chicken tikka rubbed with freshly ground black Tellicherry pepper and cashews.',
-    image: '/adipoo rest/ARABIAN SPICY\'S/Pepper Chicken Tikka at Adipozhi.png',
-    tags: ['Peppery', 'Specialty'],
-    isVeg: false
-  },
-  {
     id: 'tikka-reshmi',
     name: 'Reshmi Kabab',
     category: 'arabian-spicy',
@@ -927,6 +876,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Silky smooth chicken kababs marinated with clotted cream, cashew paste, and light mace.',
     image: '/images/food/reshmi-kabab.jpg',
     tags: ['Melt in Mouth'],
+    isVeg: false
+  },
+  {
+    id: 'tikka-chicken',
+    name: 'Chicken Tikka',
+    category: 'arabian-spicy',
+    price: 220,
+    description: 'Boneless tender chicken morsels marinated in spiced yoghurt and chargrilled on iron skewers.',
+    image: '/adipoo rest/ARABIAN SPICY\'S/Adipozhi Tandoori Chicken Tikka Feast.png',
+    tags: ['Bestseller'],
     isVeg: false
   },
   {
@@ -940,6 +899,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'tikka-hariyali',
+    name: 'Hariyali Kabab',
+    category: 'arabian-spicy',
+    price: 260,
+    description: 'Chicken pieces marinated in mint, coriander, spinach, and green chillies, cooked in tandoor.',
+    image: '/adipoo rest/ARABIAN SPICY\'S/Steaming Hariyali Kabab Feast.png',
+    tags: ['Fresh Herbs', 'Chef Pick'],
+    isVeg: false
+  },
+  {
     id: 'tikka-malai',
     name: 'Malai Chicken Tikka',
     category: 'arabian-spicy',
@@ -947,6 +916,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Mild and royal chicken tikka infused with fresh malai, cheese, cardamom, and white pepper.',
     image: '/adipoo rest/ARABIAN SPICY\'S/Malai Chicken Tikka at Adipozhi.png',
     tags: ['Mild & Creamy'],
+    isVeg: false
+  },
+  {
+    id: 'tikka-kalimirich',
+    name: 'Kalimirich Tikka',
+    category: 'arabian-spicy',
+    price: 260,
+    description: 'Creamy chicken tikka rubbed with freshly ground black Tellicherry pepper and cashews.',
+    image: '/adipoo rest/ARABIAN SPICY\'S/Pepper Chicken Tikka at Adipozhi.png',
+    tags: ['Peppery', 'Specialty'],
     isVeg: false
   },
   {
@@ -972,16 +951,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
-    id: 'pulao-mushroom',
-    name: 'Mushroom Pulao',
-    category: 'pulaos',
-    price: 200,
-    description: 'Savory button mushrooms tossed with seasoned basmati rice and caramelized onions.',
-    image: '/adipoo rest/PULAOS/Steaming Mushroom Pulao Feast.png',
-    tags: ['Vegetarian', 'Popular'],
-    isVeg: true
-  },
-  {
     id: 'pulao-chicken',
     name: 'Chicken Pulao',
     category: 'pulaos',
@@ -990,6 +959,16 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/images/food/chicken-pulao.jpg',
     tags: ['Popular'],
     isVeg: false
+  },
+  {
+    id: 'pulao-mushroom',
+    name: 'Mushroom Pulao',
+    category: 'pulaos',
+    price: 200,
+    description: 'Savory button mushrooms tossed with seasoned basmati rice and caramelized onions.',
+    image: '/adipoo rest/PULAOS/Steaming Mushroom Pulao Feast.png',
+    tags: ['Vegetarian', 'Popular'],
+    isVeg: true
   },
   {
     id: 'pulao-mutton',
@@ -1007,80 +986,90 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'biriyani-egg',
     name: 'Egg Biriyani',
     category: 'biriyanis',
-    price: 160,
+    price: 180,
     description: 'Aromatic dum biryani rice served with two seasoned hard-boiled eggs and raita & salna.',
     image: '/adipoo rest/Biryani/Spiced Egg Biryani at Adipozhi.png',
     tags: ['Popular'],
     isVeg: false
   },
   {
-    id: 'biriyani-chicken-dum',
-    name: 'Chicken Dum Biriyani',
-    category: 'biriyanis',
-    price: 200,
-    description: 'Our crowned signature! Fragrant seeraga samba & basmati dum biryani with succulent chicken, egg, brinjal salna, and onion raita.',
-    image: '/adipoo rest/Biryani/Steaming Chicken Dum Biryani at Adipozhi.png',
-    tags: ['#1 Bestseller', 'Signature'],
-    isVeg: false
-  },
-  {
-    id: 'biriyani-naatukozhi',
-    name: 'Naatukozhi Biriyani',
-    category: 'biriyanis',
-    price: 250,
-    description: 'Authentic country chicken dum biryani cooked with traditional spices and country ghee.',
-    image: '/adipoo rest/Biryani/Steaming Country Chicken Biryani Feast.png',
-    tags: ['Country Chicken', 'Specialty'],
-    isVeg: false
-  },
-  {
-    id: 'biriyani-kaadai',
-    name: 'Kaadai Biriyani',
-    category: 'biriyanis',
-    price: 250,
-    description: 'Whole quail dum biryani bursting with rich southern flavors and fragrant rice.',
-    image: '/adipoo rest/Biryani/Steaming Kaadai Biryani Feast.png',
-    tags: ['Specialty'],
-    isVeg: false
-  },
-  {
     id: 'biriyani-chicken-65',
     name: 'Chicken 65 Biriyani',
     category: 'biriyanis',
-    price: 230,
+    price: 250,
     description: 'Dum biryani rice topped with freshly fried spicy Chicken 65 pieces and hard-boiled egg.',
     image: '/adipoo rest/Biryani/Steaming Chicken 65 Biryani Feast.png',
     tags: ['Popular', 'Chef Pick'],
     isVeg: false
   },
   {
+    id: 'biriyani-chicken-dum',
+    name: 'Chicken Dum Biriyani',
+    category: 'biriyanis',
+    price: 220,
+    description: 'Our crowned signature! Fragrant seeraga samba & basmati dum biryani with succulent chicken, egg, brinjal salna, and onion raita.',
+    image: '/adipoo rest/Biryani/Steaming Chicken Dum Biryani at Adipozhi.png',
+    tags: ['#1 Bestseller', 'Signature'],
+    isVeg: false
+  },
+  {
     id: 'biriyani-beef',
     name: 'Beef Biriyani',
     category: 'biriyanis',
-    price: 240,
+    price: 260,
     description: 'Melt-in-mouth beef chunks slow-cooked in handi dum biryani with deep aromatic gravy.',
     image: '/adipoo rest/Biryani/Adipozhi Beef Biryani Feast.png',
     tags: ['Bestseller'],
     isVeg: false
   },
   {
+    id: 'biriyani-tandoori',
+    name: 'Tandoori Biriyani',
+    category: 'biriyanis',
+    price: 290,
+    description: 'Fragrant dum biryani rice crowned with smoky clay-tandoor roasted chicken, served with raita and rich salna.',
+    image: '/adipoo rest/Biryani/Steaming Country Chicken Biryani Feast.png',
+    tags: ['Chef Pick', 'Specialty'],
+    isVeg: false
+  },
+  {
     id: 'biriyani-mutton-dum',
     name: 'Mutton Dum Biriyani',
     category: 'biriyanis',
-    price: 290,
+    price: 310,
     description: 'Tender mutton cooked on dum with aged basmati, saffron, mint, and pure ghee.',
     image: '/adipoo rest/Biryani/Steaming Mutton Biryani Feast.png',
     tags: ['Chef Pick', 'Bestseller'],
     isVeg: false
   },
   {
+    id: 'biriyani-kaadai',
+    name: 'Kaadai Biriyani',
+    category: 'biriyanis',
+    price: 270,
+    description: 'Whole quail dum biryani bursting with rich southern flavors and fragrant rice.',
+    image: '/adipoo rest/Biryani/Steaming Kaadai Biryani Feast.png',
+    tags: ['Specialty'],
+    isVeg: false
+  },
+  {
     id: 'biriyani-plain',
     name: 'Plain Biriyani (Kuska)',
     category: 'biriyanis',
-    price: 130,
+    price: 150,
     description: 'Rich, flavorful dum biryani rice served with raita and salna.',
     image: '/adipoo rest/Biryani/Steaming Biryani Feast with Rose Branding.png',
     tags: ['Value Choice'],
+    isVeg: false
+  },
+  {
+    id: 'biriyani-grill',
+    name: 'Grill Biriyani',
+    category: 'biriyanis',
+    price: 290,
+    description: 'Aromatic dum biryani paired with juicy charcoal-grilled chicken leg, onion raita, and spiced salna.',
+    image: '/adipoo rest/Biryani/Dum Biryani Top Down.jpg',
+    tags: ['Popular', 'Charcoal Grill'],
     isVeg: false
   },
 
@@ -1089,7 +1078,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-half-bucket-chicken',
     name: 'Half Bucket Chicken Biriyani',
     category: 'family-pack',
-    price: 1100,
+    price: 1200,
     isParcelOnly: true,
     specialOffer: '1/4 KG Chicken 65 FREE',
     description: 'Serves 4–5 persons. Generous portions of Chicken Dum Biryani, 4 boiled eggs, rich salna, raita, and 1/4 KG Chicken 65 absolutely FREE.',
@@ -1101,7 +1090,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-full-bucket-chicken',
     name: 'Full Bucket Chicken Biriyani',
     category: 'family-pack',
-    price: 2200,
+    price: 2400,
     isParcelOnly: true,
     specialOffer: '1/2 KG Chicken 65 FREE',
     description: 'Serves 8–10 persons. Huge feast with Chicken Dum Biryani, 8 boiled eggs, salna, raita, and 1/2 KG Chicken 65 completely FREE.',
@@ -1113,7 +1102,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-half-bucket-beef',
     name: 'Half Bucket Beef Biriyani',
     category: 'family-pack',
-    price: 1300,
+    price: 1400,
     isParcelOnly: true,
     description: 'Serves 4–5 persons. Delicious Beef Dum Biryani packed piping hot with boiled eggs, rich gravy, and raita.',
     image: '/adipoo rest/FAMILY PACK (ONLY PARCEL)/Steaming AdipoZhi Beef Biryani Bucket.png',
@@ -1124,7 +1113,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-full-bucket-beef',
     name: 'Full Bucket Beef Biriyani',
     category: 'family-pack',
-    price: 2600,
+    price: 2800,
     isParcelOnly: true,
     description: 'Serves 8–10 persons. Massive bucket of tender Beef Dum Biryani with eggs, gravy, and raita.',
     image: '/adipoo rest/FAMILY PACK (ONLY PARCEL)/Steaming AdipoZhi Beef Biryani Bucket.png',
@@ -1135,7 +1124,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-half-bucket-mutton',
     name: 'Half Bucket Mutton Biriyani',
     category: 'family-pack',
-    price: 1600,
+    price: 1700,
     isParcelOnly: true,
     description: 'Serves 4–5 persons. Royal Mutton Dum Biryani with tender goat meat pieces, eggs, salna, and raita.',
     image: '/adipoo rest/FAMILY PACK (ONLY PARCEL)/Steaming AdipoZhi Mutton Biryani.png',
@@ -1146,7 +1135,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'fam-full-bucket-mutton',
     name: 'Full Bucket Mutton Biriyani',
     category: 'family-pack',
-    price: 3200,
+    price: 3400,
     isParcelOnly: true,
     description: 'Serves 8–10 persons. Grand Mutton Dum Biryani bucket feast for family celebrations and gatherings.',
     image: '/adipoo rest/FAMILY PACK (ONLY PARCEL)/Steaming AdipoZhi Mutton Biryani.png',
@@ -1159,40 +1148,10 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'chet-chicken-masala',
     name: 'Chicken Chettinadu Masala',
     category: 'chettinadu',
-    price: 220,
+    price: 240,
     description: 'Signature curry prepared with 18 roasted whole spices, kalpaasi, shallots, and tender chicken.',
     image: '/Chettinadu Masalas/Chicken Chettinadu Masala.png',
     tags: ['Chettinadu Classic', 'Popular'],
-    isVeg: false
-  },
-  {
-    id: 'chet-mutton-masala',
-    name: 'Mutton Chettinadu Masala',
-    category: 'chettinadu',
-    price: 290,
-    description: 'Slow-simmered tender mutton in authentic spicy Chettinadu gravy with coconut and Tellicherry pepper.',
-    image: '/Chettinadu Masalas/Mutton Chettinadu Masala.png',
-    tags: ['Chef Pick', 'Bestseller'],
-    isVeg: false
-  },
-  {
-    id: 'chet-chicken-pepper-masala',
-    name: 'Chicken Pepper Masala',
-    category: 'chettinadu',
-    price: 240,
-    description: 'Fiery chicken curry infused with crushed black pepper, caramelized onions, and curry leaves.',
-    image: '/Chettinadu Masalas/Chicken Pepper Masala.png',
-    tags: ['Spicy', 'Popular'],
-    isVeg: false
-  },
-  {
-    id: 'chet-naatukozhi-masala',
-    name: 'Naatukozhi Masala',
-    category: 'chettinadu',
-    price: 270,
-    description: 'Country chicken simmered in claypot with village-style freshly pounded spices and gingelly oil.',
-    image: '/Chettinadu Masalas/Naatukozhi Masala.png',
-    tags: ['Authentic Country'],
     isVeg: false
   },
   {
@@ -1206,6 +1165,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'chet-mutton-masala',
+    name: 'Mutton Chettinadu Masala',
+    category: 'chettinadu',
+    price: 300,
+    description: 'Slow-simmered tender mutton in authentic spicy Chettinadu gravy with coconut and Tellicherry pepper.',
+    image: '/Chettinadu Masalas/Mutton Chettinadu Masala.png',
+    tags: ['Chef Pick', 'Bestseller'],
+    isVeg: false
+  },
+  {
     id: 'chet-prawn-masala',
     name: 'Prawn Masala',
     category: 'chettinadu',
@@ -1213,6 +1182,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Juicy coastal prawns in rich onion, tomato, ginger, and hand-ground spice masala.',
     image: '/Chettinadu Masalas/Prawn Masala.png',
     tags: ['Seafood Special'],
+    isVeg: false
+  },
+  {
+    id: 'chet-chicken-pepper-masala',
+    name: 'Chicken Pepper Masala',
+    category: 'chettinadu',
+    price: 240,
+    description: 'Fiery chicken curry infused with crushed black pepper, caramelized onions, and curry leaves.',
+    image: '/Chettinadu Masalas/Chicken Pepper Masala.png',
+    tags: ['Spicy', 'Popular'],
     isVeg: false
   },
   {
@@ -1225,38 +1204,26 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Bestseller'],
     isVeg: false
   },
+  {
+    id: 'chet-naatukozhi-masala',
+    name: 'Naatukozhi Masala',
+    category: 'chettinadu',
+    price: 270,
+    description: 'Country chicken simmered in claypot with village-style freshly pounded spices and gingelly oil.',
+    image: '/Chettinadu Masalas/Naatukozhi Masala.png',
+    tags: ['Authentic Country'],
+    isVeg: false
+  },
 
-  // 14. INDIAN GRAVY & MASALA — Veg
+  // 14. INDIAN GRAVY & MASALA
   {
     id: 'ind-gobi-manchurian-gravy',
-    name: 'Gobi Manchurian Gravy (Semi/Dry)',
+    name: 'Gobi Manchurian Gravy',
     category: 'indian-gravy',
     subCategory: 'Veg',
     price: 170,
     description: 'Crispy cauliflower florets in savoury garlic, soy, and spring onion gravy.',
     image: '/nwwwww/Steaming Gobi Manchurian at Adipozhi.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'ind-mushroom-manchurian-gravy',
-    name: 'Mushroom Manchurian Gravy (Semi/Dry)',
-    category: 'indian-gravy',
-    subCategory: 'Veg',
-    price: 180,
-    description: 'Juicy mushrooms in seasoned Indo-Chinese Manchurian gravy with ginger and green chillies.',
-    image: '/nwwwww/Glossy Mushroom Gravy with Rose Branding.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'ind-paneer-manchurian-gravy',
-    name: 'Paneer Manchurian Gravy (Semi/Dry)',
-    category: 'indian-gravy',
-    subCategory: 'Veg',
-    price: 210,
-    description: 'Soft paneer cubes simmered in spiced dark soya gravy with bell peppers.',
-    image: '/nwwwww/Glossy Paneer Manchurian Feast.png',
     tags: ['Vegetarian'],
     isVeg: true
   },
@@ -1272,6 +1239,17 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'ind-mushroom-manchurian-gravy',
+    name: 'Mushroom Manchurian Gravy',
+    category: 'indian-gravy',
+    subCategory: 'Veg',
+    price: 180,
+    description: 'Juicy mushrooms in seasoned Indo-Chinese Manchurian gravy with ginger and green chillies.',
+    image: '/nwwwww/Glossy Mushroom Gravy with Rose Branding.png',
+    tags: ['Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'ind-paneer-kadai-masala',
     name: 'Paneer Kadai Masala',
     category: 'indian-gravy',
@@ -1280,6 +1258,17 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Cottage cheese, capsicum, and onions cooked in wok with freshly ground kadai coriander and red chillies.',
     image: '/nwwwww/AdipoZhi Spicy Paneer Bowl.png',
     tags: ['Chef Pick', 'Vegetarian'],
+    isVeg: true
+  },
+  {
+    id: 'ind-paneer-manchurian-gravy',
+    name: 'Paneer Manchurian Gravy',
+    category: 'indian-gravy',
+    subCategory: 'Veg',
+    price: 210,
+    description: 'Soft paneer cubes simmered in spiced dark soya gravy with bell peppers.',
+    image: '/nwwwww/Glossy Paneer Manchurian Feast.png',
+    tags: ['Vegetarian'],
     isVeg: true
   },
   {
@@ -1294,6 +1283,17 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'ind-chilly-chicken-gravy',
+    name: 'Chilly Chicken Gravy',
+    category: 'indian-gravy',
+    subCategory: 'Non-Veg',
+    price: 240,
+    description: 'Crisp chicken cubes in glossy soy, chilli, garlic, and capsicum sauce.',
+    image: '/nwwwww/Glossy Chili Chicken Bowl at AdipoZhi.png',
+    tags: ['Popular'],
+    isVeg: false
+  },
+  {
     id: 'ind-mixed-veg-curry',
     name: 'Mixed Veg Curry',
     category: 'indian-gravy',
@@ -1305,32 +1305,8 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
-    id: 'ind-paneer-butter-masala',
-    name: 'Paneer Butter Masala',
-    category: 'indian-gravy',
-    subCategory: 'Veg',
-    price: 220,
-    description: 'Velvety sweet and savory makhani gravy with butter, cream, kasuri methi, and soft paneer cubes.',
-    image: '/adipoo rest/INDIAN GRAVY & MASALA/Paneer Butter Masala.jpg',
-    tags: ['Bestseller', 'Vegetarian'],
-    isVeg: true
-  },
-
-  // 14. INDIAN GRAVY & MASALA — Non-Veg
-  {
-    id: 'ind-chilly-chicken-gravy',
-    name: 'Chilly Chicken Gravy (Semi/Dry)',
-    category: 'indian-gravy',
-    subCategory: 'Non-Veg',
-    price: 240,
-    description: 'Crisp chicken cubes in glossy soy, chilli, garlic, and capsicum sauce.',
-    image: '/nwwwww/Glossy Chili Chicken Bowl at AdipoZhi.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
     id: 'ind-chicken-manchurian-gravy',
-    name: 'Chicken Manchurian Gravy (Semi/Dry)',
+    name: 'Chicken Manchurian Gravy',
     category: 'indian-gravy',
     subCategory: 'Non-Veg',
     price: 240,
@@ -1340,36 +1316,25 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'ind-paneer-butter-masala',
+    name: 'Paneer Butter Masala',
+    category: 'indian-gravy',
+    subCategory: 'Veg',
+    price: 240,
+    description: 'Velvety sweet and savory makhani gravy with butter, cream, kasuri methi, and soft paneer cubes.',
+    image: '/adipoo rest/INDIAN GRAVY & MASALA/Paneer Butter Masala.jpg',
+    tags: ['Bestseller', 'Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'ind-garlic-chicken-gravy',
-    name: 'Garlic Chicken Gravy (Semi/Dry)',
+    name: 'Garlic Chicken Gravy',
     category: 'indian-gravy',
     subCategory: 'Non-Veg',
     price: 250,
     description: 'Chicken simmered in rich gravy packed with roasted garlic and crushed black pepper.',
     image: '/nwwwww/Spicy Indo-Chinese Bowl at AdipoZhi.png',
     tags: ['Chef Pick'],
-    isVeg: false
-  },
-  {
-    id: 'ind-ginger-chicken-gravy',
-    name: 'Ginger Chicken Gravy (Semi/Dry)',
-    category: 'indian-gravy',
-    subCategory: 'Non-Veg',
-    price: 250,
-    description: 'Aromatic chicken cooked with fresh shredded ginger and savory spices.',
-    image: '/adipoo rest/INDIAN GRAVY & MASALA/Ginger Chicken Gravy.jpg',
-    tags: [],
-    isVeg: false
-  },
-  {
-    id: 'ind-prawn-manchurian-gravy',
-    name: 'Prawn Manchurian Gravy (Semi/Dry)',
-    category: 'indian-gravy',
-    subCategory: 'Non-Veg',
-    price: 260,
-    description: 'Crisp fried prawns in savory Indo-Chinese Manchurian sauce with spring onions.',
-    image: '/nwwwww/Steaming Prawn Manchurian Feast.png',
-    tags: ['Seafood Special'],
     isVeg: false
   },
   {
@@ -1384,6 +1349,17 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'ind-ginger-chicken-gravy',
+    name: 'Ginger Chicken Gravy',
+    category: 'indian-gravy',
+    subCategory: 'Non-Veg',
+    price: 250,
+    description: 'Aromatic chicken cooked with fresh shredded ginger and savory spices.',
+    image: '/adipoo rest/INDIAN GRAVY & MASALA/Ginger Chicken Gravy.jpg',
+    tags: [],
+    isVeg: false
+  },
+  {
     id: 'ind-chicken-tikka-masala',
     name: 'Chicken Tikka Masala',
     category: 'indian-gravy',
@@ -1392,6 +1368,17 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Smoky chargrilled chicken tikkas simmered in spiced onion and tomato gravy.',
     image: '/adipoo rest/INDIAN GRAVY & MASALA/Chicken Tikka Masala.jpg',
     tags: ['Popular'],
+    isVeg: false
+  },
+  {
+    id: 'ind-prawn-manchurian-gravy',
+    name: 'Prawn Manchurian Gravy',
+    category: 'indian-gravy',
+    subCategory: 'Non-Veg',
+    price: 260,
+    description: 'Crisp fried prawns in savory Indo-Chinese Manchurian sauce with spring onions.',
+    image: '/nwwwww/Steaming Prawn Manchurian Feast.png',
+    tags: ['Seafood Special'],
     isVeg: false
   },
   {
@@ -1422,97 +1409,97 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'chn-veg-rice-noodles',
     name: 'Veg Rice / Noodles',
     category: 'chinese-rice-noodles',
-    price: 150,
+    price: 170,
     description: 'Wok-tossed basmati rice or noodles with crisp carrots, cabbage, and spring onions.',
     image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming Veg Rice and Noodles Feast.png',
     tags: ['Vegetarian'],
     isVeg: true
   },
   {
-    id: 'chn-paneer-rice-noodles',
-    name: 'Paneer Rice / Noodles',
-    category: 'chinese-rice-noodles',
-    price: 180,
-    description: 'Wok-tossed fried rice or noodles with soft spiced paneer cubes and veggies.',
-    image: '/adipoo rest/CHINESE RICE  NOODLES/Paneer Feast Against Red Roses.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'chn-mushroom-rice-noodles',
-    name: 'Mushroom Rice / Noodles',
-    category: 'chinese-rice-noodles',
-    price: 170,
-    description: 'Wok-tossed rice or noodles with button mushrooms and light soy sauce.',
-    image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming Mushroom Rice and Noodles.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'chn-egg-rice-noodles',
-    name: 'Egg Rice / Noodles',
-    category: 'chinese-rice-noodles',
-    price: 160,
-    description: 'Fluffy scrambled eggs wok-tossed with aromatic rice or noodles and white pepper.',
-    image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming AdipoZhi Egg Rice and Noodles.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
-    id: 'chn-chicken-rice-noodles',
-    name: 'Chicken Rice / Noodles',
-    category: 'chinese-rice-noodles',
-    price: 180,
-    description: 'Tender chicken shreds wok-tossed with rice or noodles, spring onions, and garlic.',
-    image: '/images/food/chicken-fried-rice.jpg',
-    tags: ['Bestseller'],
-    isVeg: false
-  },
-  {
     id: 'chn-beef-rice-noodles',
     name: 'Beef Rice / Noodles',
     category: 'chinese-rice-noodles',
-    price: 200,
+    price: 220,
     description: 'Savory spiced beef strips tossed with rice or noodles on high flame.',
     image: '/images/food/beef-fried-rice.jpg',
     tags: ['Popular'],
     isVeg: false
   },
   {
+    id: 'chn-paneer-rice-noodles',
+    name: 'Paneer Rice / Noodles',
+    category: 'chinese-rice-noodles',
+    price: 200,
+    description: 'Wok-tossed fried rice or noodles with soft spiced paneer cubes and veggies.',
+    image: '/adipoo rest/CHINESE RICE  NOODLES/Paneer Feast Against Red Roses.png',
+    tags: ['Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'chn-mixed-rice-noodles',
     name: 'Mixed Rice / Noodles',
     category: 'chinese-rice-noodles',
-    price: 230,
+    price: 250,
     description: 'Loaded wok feast containing chicken, egg, beef, and prawns tossed with rice or noodles.',
     image: '/images/food/mixed-rice-noodles.jpg',
     tags: ['Chef Pick', 'Signature Feast'],
     isVeg: false
   },
   {
+    id: 'chn-mushroom-rice-noodles',
+    name: 'Mushroom Rice / Noodles',
+    category: 'chinese-rice-noodles',
+    price: 190,
+    description: 'Wok-tossed rice or noodles with button mushrooms and light soy sauce.',
+    image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming Mushroom Rice and Noodles.png',
+    tags: ['Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'chn-schezwan-chicken-rice-noodles',
     name: 'Schezwan Chicken Rice / Noodles',
     category: 'chinese-rice-noodles',
-    price: 195,
+    price: 215,
     description: 'Fiery chicken fried rice or noodles tossed in spicy house-made Schezwan red sauce.',
     image: '/images/food/schezwan-rice-noodles.jpg',
     tags: ['Spicy', 'Popular'],
     isVeg: false
   },
   {
+    id: 'chn-egg-rice-noodles',
+    name: 'Egg Rice / Noodles',
+    category: 'chinese-rice-noodles',
+    price: 180,
+    description: 'Fluffy scrambled eggs wok-tossed with aromatic rice or noodles and white pepper.',
+    image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming AdipoZhi Egg Rice and Noodles.png',
+    tags: ['Popular'],
+    isVeg: false
+  },
+  {
     id: 'chn-schezwan-mixed-rice-noodles',
     name: 'Schezwan Mixed Rice / Noodles',
     category: 'chinese-rice-noodles',
-    price: 235,
+    price: 255,
     description: 'Spicy Schezwan wok-tossed combination of chicken, prawns, egg, and beef.',
     image: '/images/food/schezwan-rice-noodles.jpg',
     tags: ['Spicy', 'Chef Pick'],
     isVeg: false
   },
   {
+    id: 'chn-chicken-rice-noodles',
+    name: 'Chicken Rice / Noodles',
+    category: 'chinese-rice-noodles',
+    price: 200,
+    description: 'Tender chicken shreds wok-tossed with rice or noodles, spring onions, and garlic.',
+    image: '/images/food/chicken-fried-rice.jpg',
+    tags: ['Bestseller'],
+    isVeg: false
+  },
+  {
     id: 'chn-jeera-rice',
     name: 'Jeera Rice',
     category: 'chinese-rice-noodles',
-    price: 170,
+    price: 190,
     description: 'Aromatic long-grain basmati rice tempered with roasted cumin seeds and pure ghee.',
     image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming Jeera Rice Feast.png',
     tags: ['Vegetarian'],
@@ -1531,6 +1518,17 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'brd-pulkka',
+    name: 'Pulkka — 2 Pcs',
+    category: 'indian-breads',
+    price: 50,
+    portion: '2 Pcs',
+    description: 'Puffed soft phulkas cooked on direct flame without oil.',
+    image: '/menu 16-21/INDIAN BREADS/Steaming Indian Breads with Curry and Roses.png',
+    tags: ['Healthy', 'Light'],
+    isVeg: true
+  },
+  {
     id: 'brd-butter-naan',
     name: 'Butter Naan',
     category: 'indian-breads',
@@ -1541,12 +1539,32 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'brd-kulcha',
+    name: 'Kulcha',
+    category: 'indian-breads',
+    price: 70,
+    description: 'Soft mild leavened bread baked in the tandoor with sesame seeds.',
+    image: '/images/food/kulcha.jpg',
+    tags: [],
+    isVeg: true
+  },
+  {
     id: 'brd-garlic-naan',
     name: 'Garlic Naan',
     category: 'indian-breads',
     price: 70,
     description: 'Soft tandoori naan loaded with roasted minced garlic and pure butter glaze.',
     image: '/images/food/garlic-naan.jpg',
+    tags: ['Popular'],
+    isVeg: true
+  },
+  {
+    id: 'brd-butter-kulcha',
+    name: 'Butter Kulcha',
+    category: 'indian-breads',
+    price: 80,
+    description: 'Fluffy tandoori kulcha glazed with melted butter.',
+    image: '/images/food/kulcha.jpg',
     tags: ['Popular'],
     isVeg: true
   },
@@ -1561,67 +1579,6 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
-    id: 'brd-rotti',
-    name: 'Rotti',
-    category: 'indian-breads',
-    price: 60,
-    description: 'Whole wheat flatbread baked fresh in the clay oven.',
-    image: '/menu 16-21/INDIAN BREADS/Steaming Flatbreads with Adipozhi Curry.png',
-    tags: ['Healthy'],
-    isVeg: true
-  },
-  {
-    id: 'brd-butter-rotti',
-    name: 'Butter Rotti',
-    category: 'indian-breads',
-    price: 70,
-    description: 'Whole wheat tandoori rotti topped with melted butter.',
-    image: '/menu 16-21/INDIAN BREADS/Butter Rotti.png',
-    tags: [],
-    isVeg: true
-  },
-  {
-    id: 'brd-methi-rotti',
-    name: 'Methi Rotti',
-    category: 'indian-breads',
-    price: 80,
-    description: 'Whole wheat rotti infused with fragrant fenugreek leaves (kasuri methi).',
-    image: '/menu 16-21/INDIAN BREADS/Methi Rotti with Curry and Garnishes.png',
-    tags: [],
-    isVeg: true
-  },
-  {
-    id: 'brd-pulkka',
-    name: 'Pulkka — 2 Pcs',
-    category: 'indian-breads',
-    price: 50,
-    portion: '2 Pcs',
-    description: 'Puffed soft phulkas cooked on direct flame without oil.',
-    image: '/menu 16-21/INDIAN BREADS/Steaming Indian Breads with Curry and Roses.png',
-    tags: ['Healthy', 'Light'],
-    isVeg: true
-  },
-  {
-    id: 'brd-kulcha',
-    name: 'Kulcha',
-    category: 'indian-breads',
-    price: 70,
-    description: 'Soft mild leavened bread baked in the tandoor with sesame seeds.',
-    image: '/images/food/kulcha.jpg',
-    tags: [],
-    isVeg: true
-  },
-  {
-    id: 'brd-butter-kulcha',
-    name: 'Butter Kulcha',
-    category: 'indian-breads',
-    price: 80,
-    description: 'Fluffy tandoori kulcha glazed with melted butter.',
-    image: '/images/food/kulcha.jpg',
-    tags: ['Popular'],
-    isVeg: true
-  },
-  {
     id: 'brd-tandoori-parotta',
     name: 'Tandoori Parotta',
     category: 'indian-breads',
@@ -1629,6 +1586,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Flaky layered bread baked in the high heat of the tandoor.',
     image: '/menu 16-21/INDIAN BREADS/Steaming Tandoori Parotta Feast.png',
     tags: ['Chef Pick'],
+    isVeg: true
+  },
+  {
+    id: 'brd-rotti',
+    name: 'Rotti',
+    category: 'indian-breads',
+    price: 60,
+    description: 'Whole wheat flatbread baked fresh in the clay oven.',
+    image: '/menu 16-21/INDIAN BREADS/Steaming Flatbreads with Adipozhi Curry.png',
+    tags: ['Healthy'],
     isVeg: true
   },
   {
@@ -1642,6 +1609,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'brd-butter-rotti',
+    name: 'Butter Rotti',
+    category: 'indian-breads',
+    price: 70,
+    description: 'Whole wheat tandoori rotti topped with melted butter.',
+    image: '/menu 16-21/INDIAN BREADS/Butter Rotti.png',
+    tags: [],
+    isVeg: true
+  },
+  {
     id: 'brd-stuffed-mutton-naan',
     name: 'Stuffed Mutton Naan',
     category: 'indian-breads',
@@ -1651,127 +1628,57 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Specialty'],
     isVeg: false
   },
-
-  // 17. DOSA VARIETIES
   {
-    id: 'dosa-roast',
-    name: 'Roast',
-    category: 'dosa-varieties',
-    price: 70,
-    description: 'Crisp golden thin rice & lentil crepe served with coconut chutney, tomato chutney, and hot sambar.',
-    image: '/menu 16-21/DOSA VARIETIES/Crispy Roast Dosa at Adipozhi.png',
-    tags: ['Classic', 'Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'dosa-egg',
-    name: 'Egg Dosa',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Crispy dosa spread with a spiced beaten egg, pepper, and chopped onions.',
-    image: '/menu 16-21/DOSA VARIETIES/Steaming Egg Dosa with Chutneys.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
-    id: 'dosa-ghee-roast',
-    name: 'Ghee Roast',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Paper-thin roasted dosa drizzled lavishly with fragrant melted pure desi ghee.',
-    image: '/menu 16-21/DOSA VARIETIES/Steaming Ghee Roast Dosa at Adipozhi.png',
-    tags: ['Bestseller', 'Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'dosa-onion-roast',
-    name: 'Onion Roast',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Crispy dosa topped with crunchy finely chopped shallots and green chillies.',
-    image: '/menu 16-21/DOSA VARIETIES/Crispy Onion Dosa with Chutneys.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'dosa-uthappam',
-    name: 'Uthappam',
-    category: 'dosa-varieties',
-    price: 60,
-    description: 'Thick, soft, and spongy fermented rice pancake served with chutneys and sambar.',
-    image: '/menu 16-21/DOSA VARIETIES/Steaming Uttapam with South Indian Chutneys.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'dosa-egg-uthappam',
-    name: 'Egg Uthappam',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Thick spongy uthappam layered with fluffy seasoned beaten egg and pepper.',
-    image: '/menu 16-21/DOSA VARIETIES/Adipozhi Signature Egg Uthappam.png',
+    id: 'brd-methi-rotti',
+    name: 'Methi Rotti',
+    category: 'indian-breads',
+    price: 80,
+    description: 'Whole wheat rotti infused with fragrant fenugreek leaves (kasuri methi).',
+    image: '/menu 16-21/INDIAN BREADS/Methi Rotti with Curry and Garnishes.png',
     tags: [],
-    isVeg: false
-  },
-  {
-    id: 'dosa-onion-uthappam',
-    name: 'Onion Uthappam',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Soft uthappam generously embedded with roasted onions and curry leaves.',
-    image: '/menu 16-21/DOSA VARIETIES/Crispy Onion Uthappam Feast.png',
-    tags: ['Vegetarian'],
     isVeg: true
   },
+
+  // 17. SPECIAL ITEMS
   {
-    id: 'dosa-podi',
-    name: 'Podi Dosa',
-    category: 'dosa-varieties',
-    price: 90,
-    description: 'Crisp dosa generously coated with spicy gun powder (idli podi) and pure ghee.',
-    image: '/menu 16-21/DOSA VARIETIES/Crispy Dosa with Chutneys and Butter.png',
-    tags: ['Spicy', 'Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'dosa-chicken-kari',
-    name: 'Chicken Kari Dosa',
-    category: 'dosa-varieties',
-    price: 140,
-    description: 'Madurai-style thick dosa crowned with spiced minced chicken chukka and egg layer.',
-    image: '/images/food/chicken-kari-dosa.jpg',
-    tags: ['Chef Pick', 'Bestseller'],
+    id: 'spc-555-chicken',
+    name: '555 Chicken',
+    category: 'special-items',
+    price: 250,
+    description: 'Crispy boneless chicken strips tossed with fiery red chillies, curry leaves, garlic, and roasted aromatic spices.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Nattukozhi Chukka Feast.png',
+    tags: ['Chef Special', 'Spicy'],
     isVeg: false
   },
   {
-    id: 'dosa-mutton-kari',
-    name: 'Mutton Kari Dosa',
-    category: 'dosa-varieties',
-    price: 180,
-    description: 'Legendary thick dosa topped with rich mutton minced fry, beaten egg, and spicy salna.',
-    image: '/images/food/mutton-kari-dosa.jpg',
-    tags: ['Madurai Legend', 'Chef Pick'],
+    id: 'spc-adipozhi-special-tikka',
+    name: 'Adipozhi Special Tikka',
+    category: 'special-items',
+    price: 450,
+    description: 'Grand signature platter of chargrilled marinated chicken tikkas roasted over live embers with mint chutney and naan.',
+    image: '/images/food/food10.jpg',
+    tags: ['Signature', 'Chef Special'],
     isVeg: false
   },
   {
-    id: 'dosa-beef-kari',
-    name: 'Beef Kari Dosa',
-    category: 'dosa-varieties',
-    price: 160,
-    description: 'Flavor-packed dosa layered with spicy beef chukka, beaten egg, and roasted pepper.',
-    image: '/images/food/beef-kari-dosa.jpg',
-    tags: ['Popular'],
+    id: 'spc-chicken-maharaja',
+    name: 'Chicken Maharaja',
+    category: 'special-items',
+    price: 260,
+    description: 'Royal signature delicacy of succulent crispy fried chicken tossed in chef’s secret spiced glaze, encrusted with crushed roasted nuts, cilantro, and served on crisp garden greens.',
+    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Chicken Maharaja Feast.jpg',
+    tags: ['Chef Special', 'Bestseller'],
     isVeg: false
   },
   {
-    id: 'dosa-kal-set',
-    name: 'Kal Dosa Set',
-    category: 'dosa-varieties',
-    price: 50,
-    description: 'Pair of soft, pillowy, spongy homestyle dosas served with spicy gravy and chutneys.',
-    image: '/menu 16-21/DOSA VARIETIES/Two Kal Dosas with Chutneys.png',
-    tags: ['Homestyle', 'Vegetarian'],
-    isVeg: true
+    id: 'spc-poricha-kozhi',
+    name: 'Adipozhi Special Poricha Kozhi',
+    category: 'special-items',
+    price: 550,
+    description: 'Whole country-spiced crispy fried chicken marinated in secret Adipozhi masala, served piping hot for sharing.',
+    image: '/adipoo rest/ARABIAN STARTERS/Smoky Tandoori Chicken Feast.png',
+    tags: ['House Special', 'Signature'],
+    isVeg: false
   },
 
   // 18. PAROTTA VARIETIES
@@ -1787,6 +1694,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
+    id: 'par-egg-kothu',
+    name: 'Egg Kothu Parotta',
+    category: 'parotta-varieties',
+    price: 130,
+    description: 'Shredded parottas beaten vigorously on a sizzling tawa with eggs, onions, and rich spicy salna.',
+    image: '/menu 16-21/PAROTTA VARIETIES/Steaming Egg Kothu Parotta at Adipozhi.png',
+    tags: ['Popular Street Style'],
+    isVeg: false
+  },
+  {
     id: 'par-nool',
     name: 'Nool Parotta',
     category: 'parotta-varieties',
@@ -1797,13 +1714,13 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: false
   },
   {
-    id: 'par-bun',
-    name: 'Bun Parotta',
+    id: 'par-chicken-kothu',
+    name: 'Chicken Kothu Parotta',
     category: 'parotta-varieties',
-    price: 50,
-    description: 'Crispy on the outside, fluffy and buttery inside. Madurai style puff bun parotta.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Bun Parotta Top Down.jpg',
-    tags: ['Bestseller', 'Crowd Favorite'],
+    price: 160,
+    description: 'Tawa-beaten shredded parottas with juicy chicken pieces, eggs, curry leaves, and spicy gravy.',
+    image: '/menu 16-21/PAROTTA VARIETIES/Steaming Chicken Kothu Parotta Feast.png',
+    tags: ['Bestseller'],
     isVeg: false
   },
   {
@@ -1816,26 +1733,6 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/menu 16-21/PAROTTA VARIETIES/Steaming Chapati Feast at Adipozhi.png',
     tags: ['Healthy'],
     isVeg: true
-  },
-  {
-    id: 'par-egg-kothu',
-    name: 'Egg Kothu Parotta',
-    category: 'parotta-varieties',
-    price: 130,
-    description: 'Shredded parottas beaten vigorously on a sizzling tawa with eggs, onions, and rich spicy salna.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Steaming Egg Kothu Parotta at Adipozhi.png',
-    tags: ['Popular Street Style'],
-    isVeg: false
-  },
-  {
-    id: 'par-chicken-kothu',
-    name: 'Chicken Kothu Parotta',
-    category: 'parotta-varieties',
-    price: 160,
-    description: 'Tawa-beaten shredded parottas with juicy chicken pieces, eggs, curry leaves, and spicy gravy.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Steaming Chicken Kothu Parotta Feast.png',
-    tags: ['Bestseller'],
-    isVeg: false
   },
   {
     id: 'par-beef-kothu',
@@ -1857,108 +1754,30 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Chef Pick'],
     isVeg: false
   },
+
+  // 19. SHAWARMA
   {
-    id: 'par-veechu',
-    name: 'Veechu Parotta',
-    category: 'parotta-varieties',
-    price: 30,
-    description: 'Large paper-thin folded parotta flipped and roasted with ghee on tawa.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Veechu Parotta.jpg',
-    tags: ['Crispy'],
+    id: 'sha-roll',
+    name: 'Roll Shawarma',
+    category: 'shawarma',
+    price: 80,
+    description: 'Juicy slow-roasted chicken shavings wrapped in soft warm kuboos with creamy garlic toum and crisp veggies.',
+    image: '/menu 16-21/SHAWARMA/Adipozhi Roll Shawarma Feast.jpg',
+    tags: ['Popular', 'Arabian Wrap'],
     isVeg: false
   },
   {
-    id: 'par-egg-veechu',
-    name: 'Egg Veechu Parotta',
-    category: 'parotta-varieties',
-    price: 50,
-    description: 'Thin veechu parotta stuffed with a spiced egg layer and roasted crisp.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Adipozhi Egg Veechu Parotta Feast.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
-    id: 'par-chilli',
-    name: 'Chilli Parotta',
-    category: 'parotta-varieties',
-    price: 120,
-    description: 'Bite-sized parotta pieces tossed Indo-Chinese style with capsicum, onions, and spicy chilli sauce.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Spicy Chilli Parotta at Adipozhi.png',
-    tags: ['Indo-Chinese'],
-    isVeg: false
-  },
-  {
-    id: 'par-egg-lappa',
-    name: 'Egg Lappa',
-    category: 'parotta-varieties',
-    price: 120,
-    description: 'Stuffed rectangular envelope parotta filled with seasoned beaten egg and minced shallots.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Egg Lappa.jpg',
-    tags: [],
-    isVeg: false
-  },
-  {
-    id: 'par-chicken-lappa',
-    name: 'Chicken Lappa',
-    category: 'parotta-varieties',
+    id: 'sha-plate',
+    name: 'Plate Shawarma',
+    category: 'shawarma',
     price: 150,
-    description: 'Stuffed folded parotta envelope loaded with juicy spiced minced chicken and eggs.',
+    description: 'Generous platter of tender spiced shawarma chicken served with toasted flatbread, garlic sauce, and salad.',
     image: '/menu 16-21/PAROTTA VARIETIES/Golden Stuffed Flatbread with Curry.png',
-    tags: ['Popular'],
-    isVeg: false
-  },
-  {
-    id: 'par-mutton-lappa',
-    name: 'Mutton Lappa',
-    category: 'parotta-varieties',
-    price: 190,
-    description: 'Flaky parotta square stuffed with tender minced mutton, eggs, and aromatic spices.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Mutton Lappa.jpg',
-    tags: ['Chef Pick'],
-    isVeg: false
-  },
-  {
-    id: 'par-vaazhai-ilai-chicken',
-    name: 'Vaazhai Ilai Chicken Parotta',
-    category: 'parotta-varieties',
-    price: 160,
-    description: 'Parotta drenched in rich chicken salna and wrapped in fresh banana leaf, then tawa-steamed to infuse heavenly aroma.',
-    image: '/images/food/vaazhai-ilai-parotta.jpg',
-    tags: ['Banana Leaf Kizhi', 'Must Try'],
-    isVeg: false
-  },
-  {
-    id: 'par-vaazhai-ilai-beef',
-    name: 'Vaazhai Ilai Beef Parotta',
-    category: 'parotta-varieties',
-    price: 180,
-    description: 'Banana leaf wrapped beef kizhi parotta simmered in spicy salna and roasted on slow flame.',
-    image: '/images/food/vaazhai-ilai-parotta.jpg',
-    tags: ['Banana Leaf Kizhi', 'Bestseller'],
-    isVeg: false
-  },
-  {
-    id: 'par-vaazhai-ilai-mutton',
-    name: 'Vaazhai Ilai Mutton Parotta',
-    category: 'parotta-varieties',
-    price: 200,
-    description: 'Tender mutton curry and flaky parotta steamed in fresh banana leaf pouch.',
-    image: '/images/food/vaazhai-ilai-parotta.jpg',
-    tags: ['Banana Leaf Kizhi', 'Signature'],
-    isVeg: false
-  },
-  {
-    id: 'par-nest',
-    name: 'Nest Parotta',
-    category: 'parotta-varieties',
-    price: 160,
-    description: 'Intricately shaped crispy nest parotta holding spicy chicken fry and sunny egg.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Nest Parotta.jpg',
-    tags: ['Specialty'],
+    tags: ['Bestseller', 'Filling'],
     isVeg: false
   },
 
-  // 19. FRESH JUICE
+  // 20. FRESH JUICE
   {
     id: 'juc-lemon',
     name: 'Lemon',
@@ -2009,8 +1828,28 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Pure Fruit', 'Vegetarian'],
     isVeg: true
   },
+  {
+    id: 'juc-ginger-lemon',
+    name: 'Ginger Lemon',
+    category: 'fresh-juice',
+    price: 75,
+    description: 'Zesty fresh lemon juice infused with soothing crushed ginger and chilled water.',
+    image: '/menu 16-21/MOJITO/Mint Lemonade Amid Roses.png',
+    tags: ['Refreshing', 'Vegetarian'],
+    isVeg: true
+  },
+  {
+    id: 'juc-pineapple-lemon',
+    name: 'Pineapple Lemon',
+    category: 'fresh-juice',
+    price: 100,
+    description: 'Sweet tropical pineapple blended with tangy fresh lime for a crisp, revitalizing cooler.',
+    image: '/menu 16-21/FRESH JUICE/Refreshing Pineapple Juice with Mint.png',
+    tags: ['Pure Fruit', 'Vegetarian'],
+    isVeg: true
+  },
 
-  // 20. MOJITO
+  // 21. MOJITO
   {
     id: 'moj-blue-curacao',
     name: 'Blue Curaçao',
@@ -2072,7 +1911,7 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
 
-  // 21. ICE CREAMS
+  // 22. ICE CREAMS
   {
     id: 'ice-vanilla',
     name: 'Vanilla',
@@ -2080,26 +1919,6 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 80,
     description: 'Creamy Madagascar vanilla bean ice cream scoop.',
     image: '/menu 16-21/ICE CREAMS/Vanilla Rose Dessert Showcase.png',
-    tags: ['Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'ice-butterscotch',
-    name: 'Butterscotch',
-    category: 'ice-creams',
-    price: 100,
-    description: 'Velvety butterscotch ice cream with crunchy golden caramel praline crunch.',
-    image: '/menu 16-21/ICE CREAMS/Butterscotch Sundae at Adipozhi.png',
-    tags: ['Popular', 'Vegetarian'],
-    isVeg: true
-  },
-  {
-    id: 'ice-strawberry',
-    name: 'Strawberry',
-    category: 'ice-creams',
-    price: 100,
-    description: 'Refreshing pink strawberry ice cream scoop with real berry notes.',
-    image: '/menu 16-21/ICE CREAMS/Strawberry Sundae at AdipoZhi.png',
     tags: ['Vegetarian'],
     isVeg: true
   },
@@ -2114,6 +1933,16 @@ export const MENU_ITEMS: MenuItem[] = [
     isVeg: true
   },
   {
+    id: 'ice-butterscotch',
+    name: 'Butterscotch',
+    category: 'ice-creams',
+    price: 100,
+    description: 'Velvety butterscotch ice cream with crunchy golden caramel praline crunch.',
+    image: '/menu 16-21/ICE CREAMS/Butterscotch Sundae at Adipozhi.png',
+    tags: ['Popular', 'Vegetarian'],
+    isVeg: true
+  },
+  {
     id: 'ice-mango',
     name: 'Mango',
     category: 'ice-creams',
@@ -2121,6 +1950,16 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Tropical rich Alphonso mango ice cream scoop bursting with real fruit pulp.',
     image: '/menu 16-21/ICE CREAMS/Mango Ice Cream Amid Roses.png',
     tags: ['Seasonal', 'Vegetarian'],
+    isVeg: true
+  },
+  {
+    id: 'ice-strawberry',
+    name: 'Strawberry',
+    category: 'ice-creams',
+    price: 100,
+    description: 'Refreshing pink strawberry ice cream scoop with real berry notes.',
+    image: '/menu 16-21/ICE CREAMS/Strawberry Sundae at AdipoZhi.png',
+    tags: ['Vegetarian'],
     isVeg: true
   },
   {
@@ -2138,6 +1977,6 @@ export const MENU_ITEMS: MenuItem[] = [
 export const STATISTICS = [
   { value: '4.7', label: 'Google Rating ★' },
   { value: '284', label: 'Google Reviews' },
-  { value: '21', label: 'Menu Categories' },
+  { value: '22', label: 'Menu Categories' },
   { value: '2', label: 'Mins from Bus Stand' }
 ];

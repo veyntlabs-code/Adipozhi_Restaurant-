@@ -1,10 +1,33 @@
 'use client';
-import React, { useState } from 'react';
 
-interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+
+interface SafeImageProps {
+  src?: string;
   fallbackSrc?: string;
+  alt?: string;
+  className?: string;
   wrapperClassName?: string;
   enableBlurLoading?: boolean;
+  sizes?: string;
+  priority?: boolean;
+  loading?: 'lazy' | 'eager';
+  onLoad?: React.ReactEventHandler<HTMLImageElement>;
+}
+
+function normalizeImageSrc(src: string | undefined, fallback: string): string {
+  const chosen = (src || fallback || '').trim();
+  if (!chosen) return '';
+  if (
+    chosen.startsWith('/') ||
+    chosen.startsWith('http://') ||
+    chosen.startsWith('https://') ||
+    chosen.startsWith('data:')
+  ) {
+    return chosen;
+  }
+  return `/${chosen}`;
 }
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -14,70 +37,83 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   className = '',
   wrapperClassName = '',
   enableBlurLoading = true,
+  sizes = '(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw',
+  priority = false,
+  loading,
   onLoad,
-  ...props
 }) => {
-  const [imgSrc, setImgSrc] = useState<string>((src as string) || fallbackSrc || '');
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [hasError, setHasError] = useState(false);
+  const primarySrc = normalizeImageSrc(src, fallbackSrc);
+  const normalizedFallback = normalizeImageSrc(fallbackSrc, '');
 
-  React.useEffect(() => {
-    setImgSrc((src as string) || fallbackSrc || '');
-    setIsLoaded(false);
+  const [imgSrc, setImgSrc] = useState<string>(primarySrc);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [hasError, setHasError] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    setImgSrc(primarySrc);
     setHasError(false);
-  }, [src, fallbackSrc]);
+  }, [primarySrc]);
+
+  // If browser already finished loading from cache or SSR before hydration, mark loaded immediately.
+  useEffect(() => {
+    const node = imgRef.current;
+    if (node && node.complete && node.naturalWidth > 0) {
+      setLoadedSrc(imgSrc);
+    }
+  }, [imgSrc]);
+
+  const isLoaded = loadedSrc === imgSrc;
 
   const handleError = () => {
-    if (!hasError && fallbackSrc && imgSrc !== fallbackSrc) {
+    if (!hasError && normalizedFallback && imgSrc !== normalizedFallback) {
       setHasError(true);
-      setImgSrc(fallbackSrc);
+      setImgSrc(normalizedFallback);
     } else {
-      setIsLoaded(true);
+      setLoadedSrc(imgSrc);
     }
   };
 
-  const handleImageLoad = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
-    setIsLoaded(true);
-    if (onLoad) {
-      onLoad(e);
-    }
+  const handleImageLoad: React.ReactEventHandler<HTMLImageElement> = (e) => {
+    setLoadedSrc(imgSrc);
+    onLoad?.(e);
   };
 
-  if (!enableBlurLoading) {
-    return (
-      <img
-        src={imgSrc}
-        alt={alt}
-        onError={handleError}
-        referrerPolicy="no-referrer"
-        className={className}
-        {...props}
-      />
-    );
-  }
+  const isApiOrData =
+    imgSrc.startsWith('/api/') ||
+    imgSrc.startsWith('data:') ||
+    imgSrc.startsWith('http://') ||
+    imgSrc.startsWith('https://');
+
+  const effectiveLoading = priority ? undefined : loading ?? 'lazy';
 
   return (
-    <div className={`relative overflow-hidden ${wrapperClassName}`}>
-      {/* Shimmer skeleton & warm blur placeholder while loading */}
-      {!isLoaded && (
-        <div className="absolute inset-0 bg-gradient-to-r from-[#f8efdc] via-[#f1dfba] to-[#f8efdc] animate-pulse z-10 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-[#de2b2b]/30 border-t-[#de2b2b] animate-spin" />
-        </div>
+    <div className={`relative overflow-hidden ${wrapperClassName || 'w-full h-full'}`}>
+      {enableBlurLoading && !isLoaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 skeleton-shimmer z-10 pointer-events-none"
+        />
       )}
-      
-      <img
-        src={imgSrc}
-        alt={alt}
-        onError={handleError}
-        onLoad={handleImageLoad}
-        referrerPolicy="no-referrer"
-        className={`${className} transition-all duration-700 ease-out ${
-          isLoaded 
-            ? 'opacity-100 blur-0 scale-100' 
-            : 'opacity-0 blur-md scale-105'
-        }`}
-        {...props}
-      />
+
+      {imgSrc ? (
+        <Image
+          ref={imgRef}
+          src={imgSrc}
+          alt={alt}
+          fill
+          sizes={sizes}
+          quality={75}
+          priority={priority}
+          loading={effectiveLoading}
+          unoptimized={isApiOrData}
+          decoding="async"
+          onLoad={handleImageLoad}
+          onError={handleError}
+          className={`${className} transition-opacity duration-300 ease-out ${!enableBlurLoading || isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+        />
+      ) : null}
     </div>
   );
 };

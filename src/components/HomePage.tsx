@@ -12,7 +12,7 @@ import { WaitingForSection } from '@/components/WaitingForSection';
 import { DualActionsSection } from '@/components/DualActionsSection';
 import { useAppContext } from '@/components/AppShell';
 
-export function HomePage() {
+export function HomePage({ categoryCount = 22 }: { categoryCount?: number }) {
   const { 
     openMenus, 
     openReservation, 
@@ -34,6 +34,7 @@ export function HomePage() {
       />
       <MenuCalloutSection
         onOpenMenus={(categoryId?: string) => navigateTo(categoryId ? `/menus/regular?category=${categoryId}` : '/menus/regular')}
+        categoryCount={categoryCount}
       />
       <DailyPleasuresSection
         onSelectPleasure={openOrder}
@@ -41,6 +42,7 @@ export function HomePage() {
       <StatisticsSection
         onOpenMenus={() => navigateTo('/menus/regular')}
         onOpenGoingTo={openGoingTo}
+        categoryCount={categoryCount}
       />
       <CelebrationSection
         onOpenPrivateRooms={openPrivateRooms}

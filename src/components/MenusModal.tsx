@@ -1,8 +1,9 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Plus, Check } from 'lucide-react';
 import { MENU_ITEMS, MenuItem } from '../data/restaurantData';
+import { SafeImage } from './SafeImage';
 
 interface MenusModalProps {
   isOpen: boolean;
@@ -18,21 +19,38 @@ export const MenusModal: React.FC<MenusModalProps> = ({
   const [serviceMode, setServiceMode] = useState<'onsite' | 'takeaway' | 'delivery'>('onsite');
   const [activeMenuTab, setActiveMenuTab] = useState('all');
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(MENU_ITEMS);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    fetch('/api/menu', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { items?: MenuItem[] } | null) => {
+        if (!cancelled && data?.items && Array.isArray(data.items)) {
+          setMenuItems(data.items);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
 
   const menuTabs = [
     { id: 'all', label: 'All Dishes' },
     { id: 'biriyanis', label: 'Biriyanis & Buckets' },
-    { id: 'starters', label: 'Grills & Starters' },
-    { id: 'parotta-dosa', label: 'Parottas & Breads' },
+    { id: 'starters', label: 'Grills, Specials & Starters' },
+    { id: 'parotta-breads', label: 'Parottas, Shawarma & Breads' },
     { id: 'curries', label: 'Curries & Masalas' },
     { id: 'drinks-desserts', label: 'Drinks & Ice Creams' }
   ];
 
-  const filteredItems = MENU_ITEMS.filter((item) => {
+  const filteredItems = menuItems.filter((item) => {
     if (activeMenuTab === 'all') return true;
     if (activeMenuTab === 'biriyanis') return item.category === 'biriyanis' || item.category === 'family-pack' || item.category === 'pulaos';
-    if (activeMenuTab === 'starters') return item.category === 'chicken-starters' || item.category === 'arabian-starters' || item.category === 'arabian-spicy' || item.category === 'seafood-starters' || item.category === 'mutton-starters' || item.category === 'beef-starters' || item.category === 'veg-starters' || item.category === 'soups' || item.category === 'egg-special';
-    if (activeMenuTab === 'parotta-dosa') return item.category === 'parotta-varieties' || item.category === 'dosa-varieties' || item.category === 'indian-breads';
+    if (activeMenuTab === 'starters') return item.category === 'chicken-starters' || item.category === 'special-items' || item.category === 'arabian-starters' || item.category === 'arabian-spicy' || item.category === 'seafood-starters' || item.category === 'mutton-starters' || item.category === 'beef-starters' || item.category === 'veg-starters' || item.category === 'soups' || item.category === 'egg-special';
+    if (activeMenuTab === 'parotta-breads') return item.category === 'parotta-varieties' || item.category === 'shawarma' || item.category === 'indian-breads';
     if (activeMenuTab === 'curries') return item.category === 'chettinadu' || item.category === 'indian-gravy';
     if (activeMenuTab === 'drinks-desserts') return item.category === 'fresh-juice' || item.category === 'mojitos' || item.category === 'ice-creams';
     return item.category === activeMenuTab;
@@ -139,11 +157,12 @@ export const MenusModal: React.FC<MenusModalProps> = ({
                   >
                     <div>
                       <div className="h-44 overflow-hidden relative group">
-                        <img
+                        <SafeImage
                           src={item.image}
                           alt={item.name}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          referrerPolicy="no-referrer"
+                          wrapperClassName="w-full h-full"
                         />
                         {item.tags && item.tags.length > 0 && (
                           <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#f8efdc] text-[#de2b2b] font-bold text-[10px] uppercase tracking-wider rounded-md shadow-sm">

@@ -46,10 +46,12 @@ export const useAppContext = () => {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith('/admin');
 
   const lenisRef = React.useRef<Lenis | null>(null);
 
   useEffect(() => {
+    if (isAdminRoute) return;
     gsap.registerPlugin(ScrollTrigger);
 
     // Only run Lenis smooth-scroll on desktop pointer devices
@@ -91,7 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isAdminRoute]);
 
   const navigateTo = (path: string) => {
     router.push(path);
@@ -184,45 +186,51 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <AppContext.Provider value={contextValue}>
-      <div className="min-h-screen bg-[#f8efdc] text-[#1a1a1a] flex flex-col font-sans selection:bg-[#de2b2b] selection:text-[#f8efdc]">
-        <AdipozhiPageLoader />
+      {isAdminRoute ? (
+        <div className="min-h-screen bg-[#f8efdc] text-[#1a1a1a] font-sans selection:bg-[#de2b2b] selection:text-[#f8efdc]">
+          {children}
+        </div>
+      ) : (
+        <div className="min-h-screen bg-[#f8efdc] text-[#1a1a1a] flex flex-col font-sans selection:bg-[#de2b2b] selection:text-[#f8efdc]">
+          <AdipozhiPageLoader />
 
-        <Header
-          onOpenMenus={() => navigateTo('/menus/regular')}
-          onOpenRestaurant={() => navigateTo('/restaurant')}
-          onOpenEvents={() => navigateTo('/events')}
-          onOpenPrivateRooms={() => setIsPrivateRoomsOpen(true)}
-          onOpenReservation={() => setIsReservationOpen(true)}
-          onOpenOrder={() => setIsOrderOpen(true)}
-          onOpenGiftCard={() => setIsGiftCardOpen(true)}
-          onNavigate={navigateTo}
-          currentPath={pathname}
-        />
-        <main className="flex-1">{children}</main>
-        <ScheduleFooter
-          onOpenMenus={() => navigateTo('/menus/regular')}
-          onOpenRestaurant={() => navigateTo('/restaurant')}
-          onOpenEvents={() => navigateTo('/events')}
-          onOpenPrivateRooms={() => setIsPrivateRoomsOpen(true)}
-          onOpenGoingTo={() => setIsGoingToOpen(true)}
-          onNavigate={navigateTo}
-        />
-        <FloatingNavLinks
-          onOpenGoingTo={() => setIsGoingToOpen(true)}
-          onOpenReservation={() => setIsReservationOpen(true)}
-          onOpenOrder={() => setIsOrderOpen(true)}
-          onOpenGiftCard={() => setIsGiftCardOpen(true)}
-          orderCount={totalCartCount}
-        />
-        <GoingToDrawer isOpen={isGoingToOpen} onClose={() => setIsGoingToOpen(false)} />
-        <MenusModal isOpen={isMenusOpen} onClose={() => setIsMenusOpen(false)} onAddToCart={handleAddToCart} />
-        <TheRestaurantModal isOpen={isRestaurantOpen} onClose={() => setIsRestaurantOpen(false)} onOpenReservation={() => setIsReservationOpen(true)} />
-        <EventsModal isOpen={isEventsOpen} onClose={() => setIsEventsOpen(false)} onOpenReservation={() => setIsReservationOpen(true)} />
-        <PrivateRoomsModal isOpen={isPrivateRoomsOpen} onClose={() => setIsPrivateRoomsOpen(false)} />
-        <ReservationModal isOpen={isReservationOpen} onClose={() => setIsReservationOpen(false)} />
-        <OnlineOrderDrawer isOpen={isOrderOpen} onClose={() => setIsOrderOpen(false)} />
-        <GiftCardModal isOpen={isGiftCardOpen} onClose={() => setIsGiftCardOpen(false)} />
-      </div>
+          <Header
+            onOpenMenus={() => navigateTo('/menus/regular')}
+            onOpenRestaurant={() => navigateTo('/restaurant')}
+            onOpenEvents={() => navigateTo('/events')}
+            onOpenPrivateRooms={() => setIsPrivateRoomsOpen(true)}
+            onOpenReservation={() => setIsReservationOpen(true)}
+            onOpenOrder={() => setIsOrderOpen(true)}
+            onOpenGiftCard={() => setIsGiftCardOpen(true)}
+            onNavigate={navigateTo}
+            currentPath={pathname}
+          />
+          <main className="flex-1">{children}</main>
+          <ScheduleFooter
+            onOpenMenus={() => navigateTo('/menus/regular')}
+            onOpenRestaurant={() => navigateTo('/restaurant')}
+            onOpenEvents={() => navigateTo('/events')}
+            onOpenPrivateRooms={() => setIsPrivateRoomsOpen(true)}
+            onOpenGoingTo={() => setIsGoingToOpen(true)}
+            onNavigate={navigateTo}
+          />
+          <FloatingNavLinks
+            onOpenGoingTo={() => setIsGoingToOpen(true)}
+            onOpenReservation={() => setIsReservationOpen(true)}
+            onOpenOrder={() => setIsOrderOpen(true)}
+            onOpenGiftCard={() => setIsGiftCardOpen(true)}
+            orderCount={totalCartCount}
+          />
+          <GoingToDrawer isOpen={isGoingToOpen} onClose={() => setIsGoingToOpen(false)} />
+          <MenusModal isOpen={isMenusOpen} onClose={() => setIsMenusOpen(false)} onAddToCart={handleAddToCart} />
+          <TheRestaurantModal isOpen={isRestaurantOpen} onClose={() => setIsRestaurantOpen(false)} onOpenReservation={() => setIsReservationOpen(true)} />
+          <EventsModal isOpen={isEventsOpen} onClose={() => setIsEventsOpen(false)} onOpenReservation={() => setIsReservationOpen(true)} />
+          <PrivateRoomsModal isOpen={isPrivateRoomsOpen} onClose={() => setIsPrivateRoomsOpen(false)} />
+          <ReservationModal isOpen={isReservationOpen} onClose={() => setIsReservationOpen(false)} />
+          <OnlineOrderDrawer isOpen={isOrderOpen} onClose={() => setIsOrderOpen(false)} />
+          <GiftCardModal isOpen={isGiftCardOpen} onClose={() => setIsGiftCardOpen(false)} />
+        </div>
+      )}
     </AppContext.Provider>
   );
 }

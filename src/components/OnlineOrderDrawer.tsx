@@ -145,7 +145,7 @@ export const OnlineOrderDrawer: React.FC<OnlineOrderDrawerProps> = ({
                   </div>
 
                   <p className="text-xs text-white/90 font-light leading-relaxed">
-                    Order our Chicken Dum Biryani, Bun Parotta, and Arabian Grills delivered hot to your doorstep via Swiggy.
+                    Order our Chicken Dum Biryani, Nool &amp; Kothu Parotta, and Arabian Grills delivered hot to your doorstep via Swiggy.
                   </p>
 
                   <a
@@ -206,7 +206,7 @@ export const OnlineOrderDrawer: React.FC<OnlineOrderDrawerProps> = ({
                   </div>
 
                   <p className="text-xs text-white/90 font-light leading-relaxed">
-                    Order our Chicken Dum Biryani, hot Bun Parotta, and Arabian Grills on Kanyakumari&apos;s favorite local delivery app with express doorstep delivery.
+                    Order our Chicken Dum Biryani, hot Kothu Parotta, and Arabian Grills on Kanyakumari&apos;s favorite local delivery app with express doorstep delivery.
                   </p>
 
                   <a
@@ -249,10 +249,10 @@ export const OnlineOrderDrawer: React.FC<OnlineOrderDrawerProps> = ({
                     <span>Bucket Biryani Special:</span>
                   </div>
                   <p className="text-[11px] text-[#1a1a1a]/80 font-medium">
-                    • <strong>Half Bucket (₹1100):</strong> Free 1/4 KG Chicken 65!
+                    • <strong>Half Bucket (₹1200):</strong> Free 1/4 KG Chicken 65!
                   </p>
                   <p className="text-[11px] text-[#1a1a1a]/80 font-medium">
-                    • <strong>Full Bucket (₹2200):</strong> Free 1/2 KG Chicken 65!
+                    • <strong>Full Bucket (₹2400):</strong> Free 1/2 KG Chicken 65!
                   </p>
                 </div>
 

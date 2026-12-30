@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const AdipozhiPageLoader: React.FC = () => {
-  const [loading, setLoading] = useState(true);
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+  const [loading, setLoading] = useState(isHome);
   const [taglineIndex, setTaglineIndex] = useState(0);
 
   const taglineSequence = [
@@ -14,19 +17,24 @@ export const AdipozhiPageLoader: React.FC = () => {
   ];
 
   useEffect(() => {
-    // In production, keep to once per session to respect returning users.
-    // In development mode, always show so you can preview changes on refresh.
-    if (process.env.NODE_ENV !== 'development') {
+    if (!isHome) {
+      setLoading(false);
+      return;
+    }
+
+    try {
       const hasSeen = sessionStorage.getItem('adipozhi_theme_loader_seen');
       if (hasSeen) {
         setLoading(false);
         return;
       }
+    } catch {
+      // Ignore storage errors in private browsing
     }
 
     // Sequence tagline changes smoothly
-    const t1 = setTimeout(() => setTaglineIndex(1), 600);
-    const t2 = setTimeout(() => setTaglineIndex(2), 1250);
+    const t1 = setTimeout(() => setTaglineIndex(1), 500);
+    const t2 = setTimeout(() => setTaglineIndex(2), 1000);
 
     // Complete loader animation smoothly
     const endTimer = setTimeout(() => {
@@ -36,14 +44,14 @@ export const AdipozhiPageLoader: React.FC = () => {
       } catch {
         // Ignore storage errors in private browsing
       }
-    }, 2000);
+    }, 1500);
 
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(endTimer);
     };
-  }, []);
+  }, [isHome]);
 
   return (
     <AnimatePresence>

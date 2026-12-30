@@ -126,7 +126,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
             </p>
 
             <p className="text-base sm:text-lg text-[#f8efdc]/90 font-light leading-relaxed pt-2">
-              {RESTAURANT_INFO.tagline} Located at the Bus Stand Entrance Arch in Monday Market, we take pride in serving genuine culinary heritage — from traditional Dum Biryanis cooked in heavy handis to live charcoal-grilled Arabian Al-Faham and Madurai Bun Parottas.
+              {RESTAURANT_INFO.tagline} Located at the Bus Stand Entrance Arch in Monday Market, we take pride in serving genuine culinary heritage — from traditional Dum Biryanis cooked in heavy handis to live charcoal-grilled Arabian Al-Faham, Shawarma, and Nool &amp; Kothu Parottas.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#f8efdc]/85 pt-3">
@@ -351,7 +351,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
               {RESTAURANT_INFO.hours}
             </p>
             <p className="text-xs text-[#1a1a1a]/70">
-              Biryani from 12 PM · Bun Parotta & Grills from 5 PM
+              Biryani from 12 PM · Parotta, Shawarma &amp; Grills from 5 PM
             </p>
           </div>
         </div>

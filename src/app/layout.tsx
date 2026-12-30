@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: '%s | Adipozhi Family Restaurant',
   },
   description:
-    'Adipozhi Family Restaurant (அடிப்பொழி பேமிலி ரெஸ்டாரண்ட்) is the top-rated family restaurant in Monday Market, Kanyakumari. Serving authentic Dum Biryani, Arabian Al-Faham charcoal grills, Madurai Bun Parotta, Kari Dosa, and Chettinadu gravy. AC family dining, express parcel & takeaway available.',
+    'Adipozhi Family Restaurant (அடிப்பொழி பேமிலி ரெஸ்டாரண்ட்) is the top-rated family restaurant in Monday Market, Kanyakumari. Serving authentic Dum Biryani, Arabian Al-Faham charcoal grills, Nool & Kothu Parotta, Shawarma, and Chettinadu gravy. AC family dining, express parcel & takeaway available.',
   keywords: [
     'Adipozhi',
     'Adipozhi Family Restaurant',
@@ -50,7 +50,8 @@ export const metadata: Metadata = {
     'Best non veg restaurant Monday Market',
     'Dum Biryani Monday Market',
     'Al-Faham Monday Market',
-    'Bun Parotta Monday Market',
+    'Nool Parotta Monday Market',
+    'Shawarma Monday Market',
     'Family dining Monday Market',
     'AC restaurant Monday Market',
     'Restaurants near Colachel',
@@ -79,7 +80,7 @@ export const metadata: Metadata = {
     siteName: 'Adipozhi Family Restaurant',
     title: 'Adipozhi Family Restaurant | Best Restaurant & Biryani in Monday Market',
     description:
-      'Top-rated family restaurant at Monday Market Bus Stand Arch. Authentic Dum Biryani, Arabian Charcoal Grills, Bun Parotta, AC Family Hall & Bucket Biryani.',
+      'Top-rated family restaurant at Monday Market Bus Stand Arch. Authentic Dum Biryani, Arabian Charcoal Grills, Nool & Kothu Parotta, Shawarma, AC Family Hall & Bucket Biryani.',
     images: [
       {
         url: '/hero_biryani.jpg',
@@ -92,7 +93,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Adipozhi Family Restaurant | Best Restaurant & Biryani in Monday Market',
-    description: 'Top-rated family dining with authentic dum biryani, Arabian Al-Faham, bun parottas & Chettinadu masalas in Monday Market.',
+    description: 'Top-rated family dining with authentic dum biryani, Arabian Al-Faham, kothu parottas, shawarma & Chettinadu masalas in Monday Market.',
     images: ['/hero_biryani.jpg'],
   },
   robots: {
@@ -142,7 +143,7 @@ const restaurantJsonLd = {
         'Adipozhi Biryani Monday Market',
         'Adipozhi Non Veg Restaurant'
       ],
-      description: 'Top-rated family restaurant in Monday Market, Kanyakumari. Serving authentic Dum Biryani cooked in heavy handis, live charcoal Arabian Al-Faham, Madurai Bun Parotta, Kari Dosa, and Chettinadu special gravies in an air-conditioned family hall.',
+      description: 'Top-rated family restaurant in Monday Market, Kanyakumari. Serving authentic Dum Biryani cooked in heavy handis, live charcoal Arabian Al-Faham, Nool & Kothu Parotta, Shawarma, and Chettinadu special gravies in an air-conditioned family hall.',
       image: [
         'https://adipozhi.in/hero_biryani.jpg',
         'https://adipozhi.in/premium-interior.jpg',
@@ -252,7 +253,7 @@ const restaurantJsonLd = {
           name: 'Which is the best family restaurant in Monday Market, Kanyakumari?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Adipozhi Family Restaurant is the highest rated family restaurant in Monday Market (4.7★ from 284+ Google reviews). It is renowned for its authentic Dum Biryani, live charcoal Arabian Al-Faham, Madurai Bun Parotta, and spacious AC family dining.',
+            text: 'Adipozhi Family Restaurant is the highest rated family restaurant in Monday Market (4.7★ from 284+ Google reviews). It is renowned for its authentic Dum Biryani, live charcoal Arabian Al-Faham, Nool & Kothu Parotta, Shawarma, and spacious AC family dining.',
           },
         },
         {
@@ -298,7 +299,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
       </body>
     </html>

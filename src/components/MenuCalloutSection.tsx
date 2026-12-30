@@ -5,13 +5,14 @@ import { motion } from 'motion/react';
 
 interface MenuCalloutSectionProps {
   onOpenMenus: (categoryId?: string) => void;
+  categoryCount?: number;
 }
 
 const MENU_ITEMS = [
   { title: 'Soups', category: 'Warm & Comforting', categoryId: 'soups', image: '/adipoo rest/Soup/non-veg/Steaming Chicken Manchow Soup at Adipozhi.png' },
   { title: 'Egg Special', category: 'Farm Fresh', categoryId: 'egg-special', image: '/adipoo rest/Egg/Steaming Adipozhi Podi Mass Feast.png' },
   { title: 'Veg Starters', category: 'Crispy & Green', categoryId: 'veg-starters', image: '/adipoo rest/veg started/Spicy Paneer 65 at Adipozhi.png' },
-  { title: 'Chicken Starters', category: 'Spicy Delights', categoryId: 'chicken-starters', image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Chicken Maharaja Feast.jpg' },
+  { title: 'Chicken Starters', category: 'Spicy Delights', categoryId: 'chicken-starters', image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Spicy Chicken 65 at Adipozhi.png' },
   { title: 'Mutton Starters', category: 'Rich & Tender', categoryId: 'mutton-starters', image: '/adipoo rest/NON-VEG STARTERS - MUTTON/Spiced Mutton Chukka at Adipoozhi.png' },
   { title: 'Beef Starters', category: 'Juicy Bites', categoryId: 'beef-starters', image: '/adipoo rest/NON-VEG STARTERS - BEEF/Spicy Beef Fry with Adipozhi Branding.png' },
   { title: 'Seafood Starters', category: 'Ocean Fresh', categoryId: 'seafood-starters', image: '/adipoo rest/NON-VEG STARTERS - SEAFOODS/Adipozhi Spiced Fish Tawa Fry.png' },
@@ -24,8 +25,9 @@ const MENU_ITEMS = [
   { title: 'Indian Gravy', category: 'Rich Curries', categoryId: 'indian-gravy', image: '/adipoo rest/INDIAN GRAVY & MASALA/Adipozhi Butter Chicken Feast.png' },
   { title: 'Chinese & Noodles', category: 'Wok Tossed', categoryId: 'chinese-rice-noodles', image: '/adipoo rest/CHINESE RICE  NOODLES/Steaming Chicken Fried Rice and Noodles.png' },
   { title: 'Indian Breads', category: 'Hot from Tandoor', categoryId: 'indian-breads', image: '/menu 16-21/INDIAN BREADS/Steaming Butter Naan and Curry Feast.png' },
-  { title: 'Dosa Varieties', category: 'Crispy Crepes', categoryId: 'dosa-varieties', image: '/menu 16-21/DOSA VARIETIES/Steaming Ghee Roast Dosa at Adipozhi.png' },
-  { title: 'Parotta Varieties', category: 'Flaky & Soft', categoryId: 'parotta-varieties', image: '/menu 16-21/PAROTTA VARIETIES/Flaky Parotta Buns with Curry.png' },
+  { title: 'Special Items', category: 'Chef Signatures', categoryId: 'special-items', image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Chicken Maharaja Feast.jpg' },
+  { title: 'Parotta Varieties', category: 'Flaky & Soft', categoryId: 'parotta-varieties', image: '/menu 16-21/PAROTTA VARIETIES/Adipozhi Parotta Feast.png' },
+  { title: 'Shawarma', category: 'Roasted & Wrapped', categoryId: 'shawarma', image: '/menu 16-21/SHAWARMA/Adipozhi Roll Shawarma Feast.jpg' },
   { title: 'Fresh Juice', category: 'Thirst Quenchers', categoryId: 'fresh-juice', image: '/menu 16-21/FRESH JUICE/Watermelon Mint Cooler with Roses.png' },
   { title: 'Mojitos', category: 'Cool & Minty', categoryId: 'mojitos', image: '/menu 16-21/MOJITO/Ruby Pomegranate Mint Cooler.png' },
   { title: 'Ice Creams', category: 'Sweet Finish', categoryId: 'ice-creams', image: '/menu 16-21/ICE CREAMS/Butterscotch Sundae at Adipozhi.png' },
@@ -33,6 +35,7 @@ const MENU_ITEMS = [
 
 export const MenuCalloutSection: React.FC<MenuCalloutSectionProps> = ({
   onOpenMenus,
+  categoryCount = 22,
 }) => {
   return (
     <section 
@@ -48,7 +51,7 @@ export const MenuCalloutSection: React.FC<MenuCalloutSectionProps> = ({
             Adipozhi Menu
           </h2>
           <p className="text-lg sm:text-xl lg:text-2xl opacity-90 font-light leading-relaxed">
-            21 unique categories crafted with love. Experience the rich heritage of authentic South Indian and Arabian culinary mastery.
+            {categoryCount} unique categories crafted with love. Experience the rich heritage of authentic South Indian and Arabian culinary mastery.
           </p>
         </div>
         
@@ -56,7 +59,7 @@ export const MenuCalloutSection: React.FC<MenuCalloutSectionProps> = ({
           <div className="flex flex-col items-center gap-4">
             <div className="p-2 pb-4 bg-[#fbfaf7] shadow-xl -rotate-3 hover:rotate-0 transition-transform duration-300">
               <div className="w-28 h-32 overflow-hidden">
-                <img src="/menu 16-21/DOSA VARIETIES/Steaming Ghee Roast Dosa at Adipozhi.png" alt="Fresh Ingredients" className="w-full h-full object-cover" />
+                <img src="/adipoo rest/CHETTINADU MASALAS/Spicy Chicken Chettinadu Masala Feast.png" alt="Fresh Ingredients" className="w-full h-full object-cover" />
               </div>
             </div>
             <span className="text-center leading-tight">Fresh<br/>Ingredients</span>

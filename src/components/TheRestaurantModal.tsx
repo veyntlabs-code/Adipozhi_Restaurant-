@@ -48,7 +48,7 @@ export const TheRestaurantModal: React.FC<TheRestaurantModalProps> = ({
               Comfortable Restaurant Serving Tasty Biryani & Diverse Dishes
             </h3>
             <p className="text-sm text-[#1a1a1a]/85 leading-relaxed font-light">
-              Located right by the Bus Stand Entrance Arch in Monday Market, Tamil Nadu, Adipozhi Family Restaurant is cherished by food lovers for its rich handi Dum Biryanis, hot flaky Bun Parottas, authentic Arabian Al-Faham charcoal grills, and Chettinadu claypot masalas. With our spacious AC Family Dining Hall, live charcoal grill counter, and dedicated express parcel packaging for bucket biryanis, we are dedicated to delicious flavors, warm hospitality, and generous portions for the whole family.
+              Located right by the Bus Stand Entrance Arch in Monday Market, Tamil Nadu, Adipozhi Family Restaurant is cherished by food lovers for its rich handi Dum Biryanis, hot flaky Nool &amp; Kothu Parottas, Shawarma, authentic Arabian Al-Faham charcoal grills, and Chettinadu claypot masalas. With our spacious AC Family Dining Hall, live charcoal grill counter, and dedicated express parcel packaging for bucket biryanis, we are dedicated to delicious flavors, warm hospitality, and generous portions for the whole family.
             </p>
           </div>
 

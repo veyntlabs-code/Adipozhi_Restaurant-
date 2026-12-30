@@ -170,14 +170,14 @@ export const ScheduleFooter: React.FC<ScheduleFooterProps> = ({
                       </motion.div>
                     )}
 
-                    {/* Dosa & Parotta Varieties */}
+                    {/* Parotta & Shawarma Varieties */}
                     <div className="flex items-center justify-between py-1.5">
                       <div className="pr-3">
                         <span className="font-semibold text-[#1a1a1a] block">
-                          {'Dosa & Parotta Varieties'}
+                          {'Parotta & Shawarma Varieties'}
                         </span>
                         <span className="text-[11px] text-[#1a1a1a]/50">
-                          {'Evening & Dinner · Bun Parotta, Kothu & Dosas'}
+                          {'Evening & Dinner · Nool Parotta, Kothu & Shawarma'}
                         </span>
                       </div>
                       <span className="font-bold text-[#de2b2b] bg-[#de2b2b]/10 px-2.5 py-1 rounded-md text-xs whitespace-nowrap">
@@ -203,7 +203,7 @@ export const ScheduleFooter: React.FC<ScheduleFooterProps> = ({
                     Family Restaurant · Monday Market
                   </p>
                   <p className="text-xs text-[#1a1a1a]/70 leading-relaxed">
-                    &apos;Comfortable restaurant serving tasty biryani, hot Bun Parottas, Nool parotta, Arabian Grills, and diverse Southern delicacies. Rated 4.7 on Google (284 reviews).&apos;
+                    &apos;Comfortable restaurant serving tasty biryani, hot Nool &amp; Kothu Parottas, Shawarma, Arabian Grills, and diverse Southern delicacies. Rated 4.7 on Google (284 reviews).&apos;
                   </p>
                 </div>
 
@@ -308,7 +308,7 @@ export const ScheduleFooter: React.FC<ScheduleFooterProps> = ({
 
         {/* Subfooter */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#1a1a1a]/60 gap-4">
-          <div>
+          <div suppressHydrationWarning>
             © {new Date().getFullYear()} {RESTAURANT_INFO.name}. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">

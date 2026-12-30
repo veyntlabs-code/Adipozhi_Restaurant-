@@ -113,7 +113,7 @@ export const GoingToDrawer: React.FC<GoingToDrawerProps> = ({
                         Open Daily · 11:00 AM – 11:00 PM
                       </p>
                       <p className="text-[11px] text-[#1a1a1a]/60 mt-0.5">
-                        Biryani: 11:00 AM – 3:00 PM (Mutton Biryani Sat & Sun) · Dosa & Parotta: 6:00 PM – 11:00 PM
+                        Biryani: 11:00 AM – 3:00 PM (Mutton Biryani Sat & Sun) · Parotta & Shawarma: 6:00 PM – 11:00 PM
                       </p>
                     </div>
                   </div>

@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { MENU_ITEMS, MENU_CATEGORIES, RESTAURANT_INFO, MenuItem } from '../data/restaurantData';
@@ -10,23 +10,21 @@ import {
   ShoppingBag, 
   ChevronRight,
   Phone,
-  Leaf,
-  Drumstick,
   Star,
-  Package,
   Sparkles,
-  MapPin,
-  Clock,
-  X
+  MapPin
 } from 'lucide-react';
 import { MenuFloralBackground } from '@/components/MenuFloralBackground';
 import { SafeImage } from '@/components/SafeImage';
+import { MenuCategorySkeleton } from '@/components/MenuSkeleton';
 
 interface RegularMenuPageProps {
   onAddToCart: (item: MenuItem, quantity?: number, notes?: string) => void;
   onOpenOrder: () => void;
   onOpenReservation: () => void;
   onNavigate: (path: string) => void;
+  initialCategories?: { id: string; name: string }[];
+  initialItems?: MenuItem[];
 }
 
 export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
@@ -34,13 +32,26 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
   onOpenOrder,
   onOpenReservation,
   onNavigate,
+  initialCategories,
+  initialItems,
 }) => {
+  const categories = useMemo(
+    () => initialCategories ?? MENU_CATEGORIES,
+    [initialCategories]
+  );
+  const items = useMemo(() => initialItems ?? MENU_ITEMS, [initialItems]);
+  const categoryCount = useMemo(
+    () => categories.filter((c) => c.id !== 'all').length,
+    [categories]
+  );
   const [serviceType, setServiceType] = useState<'on_site' | 'takeout' | 'delivery'>('on_site');
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['all']);
   const [showMobileCategoryFilter, setShowMobileCategoryFilter] = useState(false);
   const [selectedDiet, setSelectedDiet] = useState<'all' | 'veg' | 'non-veg'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [addedItemNotice, setAddedItemNotice] = useState<string | null>(null);
+  const [visibleCategoryCount, setVisibleCategoryCount] = useState(3);
+  const loadMoreSentinelRef = useRef<HTMLDivElement>(null);
   
   const searchParams = useSearchParams();
 
@@ -68,7 +79,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
   }, [searchParams]);
 
   const filteredDishes = useMemo(() => {
-    return MENU_ITEMS.filter((dish) => {
+    return items.filter((dish) => {
       // Category filter
       if (!selectedCategories.includes('all') && !selectedCategories.includes(dish.category)) {
         return false;
@@ -88,17 +99,50 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
       }
       return true;
     });
-  }, [selectedCategories, selectedDiet, searchQuery]);
+  }, [items, selectedCategories, selectedDiet, searchQuery]);
 
-  const handleAdd = (dish: MenuItem, variantLabel?: string, variantPrice?: number) => {
-    const itemToAdd: MenuItem = variantPrice
-      ? { ...dish, name: `${dish.name} (${variantLabel})`, price: variantPrice }
-      : dish;
+  const isUnfilteredAllView =
+    selectedCategories.includes('all') &&
+    selectedDiet === 'all' &&
+    !searchQuery.trim();
 
-    onAddToCart(itemToAdd, 1);
-    setAddedItemNotice(itemToAdd.name);
-    setTimeout(() => setAddedItemNotice(null), 2500);
-  };
+  const groupedCategories = useMemo(() => {
+    return categories
+      .filter((c) => c.id !== 'all')
+      .map((cat) => ({
+        category: cat,
+        dishes: filteredDishes.filter((d) => d.category === cat.id),
+      }))
+      .filter((group) => group.dishes.length > 0);
+  }, [categories, filteredDishes]);
+
+  const renderedCategories = useMemo(() => {
+    if (!isUnfilteredAllView) return groupedCategories;
+    return groupedCategories.slice(0, visibleCategoryCount);
+  }, [groupedCategories, isUnfilteredAllView, visibleCategoryCount]);
+
+  const hasMoreCategories =
+    isUnfilteredAllView && visibleCategoryCount < groupedCategories.length;
+
+  useEffect(() => {
+    if (!hasMoreCategories) return;
+    const target = loadMoreSentinelRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCategoryCount((prev) =>
+            Math.min(groupedCategories.length, prev + 3)
+          );
+        }
+      },
+      { rootMargin: '800px 0px' }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMoreCategories, groupedCategories.length]);
 
   return (
     <div className="min-h-screen text-[#1a1a1a] selection:bg-[#de2b2b] selection:text-[#f8efdc] relative bg-transparent">
@@ -109,10 +153,14 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
       <section className="bg-[#de2b2b] text-[#f8efdc] pt-10 pb-12 sm:pt-14 sm:pb-16 relative overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0 z-0">
-          <img
+          <SafeImage
             src="/adipoo rest/Biryani/Steaming Chicken Dum Biryani at Adipozhi.png"
             alt="Adipozhi Menu"
+            priority
+            sizes="100vw"
+            enableBlurLoading={false}
             className="w-full h-full object-cover"
+            wrapperClassName="w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
         </div>
@@ -128,7 +176,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
             </button>
             <ChevronRight className="w-3 h-3" />
             <span className="font-bold text-[#f8efdc]">
-              Menu (21 Categories)
+              Menu ({categoryCount} Categories)
             </span>
           </nav>
 
@@ -152,7 +200,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                 ADIPOZHI FAMILY RESTAURANT — MENU
               </h1>
               <p className="text-sm sm:text-base text-[#f8efdc]/90 font-light mt-2 max-w-xl">
-                {RESTAURANT_INFO.tagline} Complete 21-category menu from hot soups to bucket biryanis, parottas, and arabian grills.
+                {RESTAURANT_INFO.tagline} Complete {categoryCount}-category menu from hot soups to bucket biryanis, parottas, shawarma, special items, and arabian grills.
               </p>
             </div>
           </div>
@@ -191,7 +239,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 21 categories (Biryani, Parotta, Al-Faham...)"
+                placeholder={`Search ${categoryCount} categories (Biryani, Parotta, Shawarma, Al-Faham...)`}
                 className="w-full pl-10 pr-8 py-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30 text-xs text-[#f8efdc] placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#de2b2b] focus:bg-white/30"
               />
               {searchQuery && (
@@ -205,12 +253,12 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
             </div>
           </div>
 
-          {/* 21 Categories Bar (Desktop) */}
+          {/* Categories Bar (Desktop) */}
           <div className="hidden md:flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
-            {MENU_CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const count = cat.id === 'all'
-                ? MENU_ITEMS.length
-                : MENU_ITEMS.filter(i => i.category === cat.id).length;
+                ? items.length
+                : items.filter(i => i.category === cat.id).length;
 
               const isSelected = selectedCategories.includes(cat.id);
 
@@ -239,7 +287,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
           <div className="flex md:hidden items-center justify-between pt-1">
             <span className="text-xs font-bold text-[#f8efdc]">
               {selectedCategories.includes('all') 
-                ? 'All 21 Categories' 
+                ? `All ${categoryCount} Categories` 
                 : `${selectedCategories.length} Categories Selected`}
             </span>
             <button 
@@ -277,12 +325,14 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
           </div>
         ) : (
           <div className="space-y-10 sm:space-y-14">
-            {MENU_CATEGORIES.filter(c => c.id !== 'all').map((cat) => {
-              const categoryDishes = filteredDishes.filter(d => d.category === cat.id);
-              if (categoryDishes.length === 0) return null;
-
+            {renderedCategories.map(({ category: cat, dishes: categoryDishes }, catIdx) => {
               return (
-                <div key={cat.id} className="scroll-mt-24" id={`category-${cat.id}`}>
+                <div
+                  key={cat.id}
+                  className="scroll-mt-24"
+                  id={`category-${cat.id}`}
+                  style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 650px' }}
+                >
                   <h2 className="text-2xl sm:text-3xl font-extrabold font-serif text-[#f8efdc] mb-5 border-b border-[#f8efdc]/20 pb-3 flex items-center justify-between drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                     <span className="flex items-center gap-3">
                       <span className="w-2.5 h-6 rounded-full bg-[#de2b2b] inline-block shadow-[0_0_12px_#de2b2b]" />
@@ -295,20 +345,19 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                     </span>
                   </h2>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
-                    {categoryDishes.map((dish) => {
+                    {categoryDishes.map((dish, dishIdx) => {
                       const displayPrice = dish.priceDisplay
                 ? dish.priceDisplay
                 : dish.isSeasonalPrice
                   ? 'Seasonal Price'
                   : `₹${dish.price}`;
 
+              const isAboveFold = catIdx === 0 && dishIdx < 4;
+
               return (
-                <motion.div
+                <div
                   key={dish.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white rounded-2xl border border-[#1a1a1a]/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group relative overflow-hidden h-full"
+                  className="bg-white rounded-2xl border border-[#1a1a1a]/10 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col group relative overflow-hidden h-full"
                 >
                   {/* Dish Image or Placeholder */}
                   <div className="w-full h-28 sm:h-48 overflow-hidden bg-[#f8efdc]/50 shrink-0 flex items-center justify-center">
@@ -318,7 +367,8 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                         alt={dish.name} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         wrapperClassName="w-full h-full"
-                        loading="lazy"
+                        priority={isAboveFold}
+                        loading={catIdx === 0 ? 'eager' : 'lazy'}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[#1a1a1a]/5">
@@ -423,13 +473,30 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                     </div>
                   </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
                   </div>
                 </div>
               );
             })}
+
+            {hasMoreCategories && (
+              <div ref={loadMoreSentinelRef} className="pt-2 space-y-6">
+                <MenuCategorySkeleton cardCount={4} />
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCategoryCount(groupedCategories.length)
+                    }
+                    className="px-6 py-2.5 rounded-full bg-black/45 hover:bg-[#de2b2b] text-[#f8efdc] border border-white/20 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Show All {groupedCategories.length} Categories Now
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </section>
@@ -479,11 +546,11 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-[#f8efdc]">
-              {MENU_CATEGORIES.map((cat) => {
+              {categories.map((cat) => {
                 const isSelected = selectedCategories.includes(cat.id);
                 const count = cat.id === 'all'
-                  ? MENU_ITEMS.length
-                  : MENU_ITEMS.filter(i => i.category === cat.id).length;
+                  ? items.length
+                  : items.filter(i => i.category === cat.id).length;
                   
                 return (
                   <label key={cat.id} className="flex items-center gap-3 p-3 rounded-xl bg-white border border-[#1a1a1a]/10 hover:border-[#1a1a1a]/30 transition-colors cursor-pointer shadow-sm">
