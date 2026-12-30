@@ -139,7 +139,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#de2b2b] block mb-0.5">
                   {'Adipozhi Table Reservation'}
                 </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                   {step === 3
                     ? ('Reservation Confirmed')
                     : ('Book a Table at Adipozhi')}
@@ -535,7 +535,7 @@ export const ReservationModal: React.FC<ReservationModalProps> = ({
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                     {'Your Table is Reserved!'}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#1a1a1a]/70">

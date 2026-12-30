@@ -132,7 +132,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
 
             <h1
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f8efdc] leading-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               Celebrations & Family Gatherings
             </h1>
@@ -168,7 +168,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
           </span>
           <h2
             className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1a1a1a]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             How We Host Your Celebrations
           </h2>
@@ -183,7 +183,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
               <div className="space-y-3">
                 <h3
                   className="text-xl font-bold text-[#1a1a1a]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                 >
                   {type.title}
                 </h3>
@@ -223,7 +223,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
           <div className="text-center max-w-lg mx-auto mb-8 space-y-2">
             <h3
               className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               Plan Your Gathering with Us
             </h3>
@@ -239,7 +239,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({
                 <span className="text-[11px] uppercase tracking-widest font-bold text-emerald-700">
                   Enquiry Reference: <span className="font-mono text-emerald-900 bg-emerald-200/60 px-2 py-0.5 rounded">{confirmationCode}</span>
                 </span>
-                <h4 className="text-2xl font-bold text-emerald-950" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+                <h4 className="text-2xl font-bold text-emerald-950" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}>
                   Enquiry Prepared for WhatsApp!
                 </h4>
               </div>

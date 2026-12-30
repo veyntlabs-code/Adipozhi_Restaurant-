@@ -83,7 +83,7 @@ export const MenusModal: React.FC<MenusModalProps> = ({
                 </span>
                 <h2
                   className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
+                  style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
                 >
                   Adipozhi Culinary Collection
                 </h2>
@@ -174,7 +174,7 @@ export const MenusModal: React.FC<MenusModalProps> = ({
                         <div className="flex items-start justify-between gap-2">
                           <h3
                             className="text-base font-bold text-[#1a1a1a]"
-                            style={{ fontFamily: "'Playfair Display', serif" }}
+                            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
                           >
                             {item.name}
                           </h3>

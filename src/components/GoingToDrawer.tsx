@@ -51,7 +51,7 @@ export const GoingToDrawer: React.FC<GoingToDrawerProps> = ({
                 <div className="flex items-center justify-between border-b border-[#1a1a1a]/15 pb-4">
                   <h2
                     className="text-2xl font-bold text-[#de2b2b]"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
+                    style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
                   >
                     Going to Adipozhi
                   </h2>

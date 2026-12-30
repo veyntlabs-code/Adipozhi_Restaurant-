@@ -35,7 +35,7 @@ export const DualActionsSection: React.FC<DualActionsSectionProps> = ({
               </span>
               <h3
                 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#f8efdc]"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 Enjoy Adipozhi at Home
               </h3>
@@ -73,7 +73,7 @@ export const DualActionsSection: React.FC<DualActionsSectionProps> = ({
               </span>
               <h3
                 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1a1a1a] group-hover:text-[#de2b2b] transition-colors"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 Celebration and Catering
               </h3>

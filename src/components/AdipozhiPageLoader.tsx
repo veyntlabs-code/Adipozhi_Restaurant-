@@ -163,7 +163,7 @@ export const AdipozhiPageLoader: React.FC = () => {
           >
             <h1
               className="text-3xl sm:text-4xl font-extrabold tracking-widest text-[#f8efdc] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               ADIPOZHI
             </h1>

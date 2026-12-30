@@ -51,7 +51,7 @@ export const GiftCardModal: React.FC<GiftCardModalProps> = ({
             <div className="p-6 border-b border-[#1a1a1a]/15 flex items-center justify-between bg-white">
               <div className="flex items-center gap-2">
                 <Gift className="w-5 h-5 text-[#de2b2b]" />
-                <h2 className="text-xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h2 className="text-xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                   Adipozhi Gift Card
                 </h2>
               </div>
@@ -76,7 +76,7 @@ export const GiftCardModal: React.FC<GiftCardModalProps> = ({
                   <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-inner">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                  <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                     Gift Card Issued!
                   </h3>
                   <p className="text-xs sm:text-sm text-[#1a1a1a]/70">

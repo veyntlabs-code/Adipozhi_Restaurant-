@@ -27,7 +27,7 @@ export const TheRestaurantModal: React.FC<TheRestaurantModalProps> = ({
             </span>
             <h2
               className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
             >
               The Adipozhi Family Restaurant Story
             </h2>
@@ -44,7 +44,7 @@ export const TheRestaurantModal: React.FC<TheRestaurantModalProps> = ({
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-[#de2b2b]" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h3 className="text-xl font-bold text-[#de2b2b]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
               Comfortable Restaurant Serving Tasty Biryani & Diverse Dishes
             </h3>
             <p className="text-sm text-[#1a1a1a]/85 leading-relaxed font-light">
@@ -54,7 +54,7 @@ export const TheRestaurantModal: React.FC<TheRestaurantModalProps> = ({
 
           {/* Three Atmospheres Detail Grid */}
           <div className="space-y-4 pt-4 border-t border-[#1a1a1a]/10">
-            <h3 className="text-xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h3 className="text-xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
               Three Atmospheres, One Destination
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -65,7 +65,7 @@ export const TheRestaurantModal: React.FC<TheRestaurantModalProps> = ({
                   </div>
                   <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                     <div>
-                      <h4 className="text-lg font-bold text-[#de2b2b]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                      <h4 className="text-lg font-bold text-[#de2b2b]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                         {atm.name}
                       </h4>
                       <p className="text-xs text-[#1a1a1a]/80 font-light mt-1">

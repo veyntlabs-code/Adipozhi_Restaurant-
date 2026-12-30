@@ -187,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="lg:hidden fixed inset-0 top-20 sm:top-24 bg-[#f8efdc] z-50 p-6 flex flex-col justify-between overflow-y-auto overscroll-contain"
           >
             <div className="space-y-6">
-              <nav className="flex flex-col gap-4 text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <nav className="flex flex-col gap-4 text-2xl font-bold" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                 <motion.button
                   whileHover={{ x: 6, color: '#de2b2b' }}
                   onClick={() => handleNav('/')}

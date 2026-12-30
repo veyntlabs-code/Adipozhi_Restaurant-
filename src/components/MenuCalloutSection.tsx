@@ -47,7 +47,7 @@ export const MenuCalloutSection: React.FC<MenuCalloutSectionProps> = ({
       <div className="absolute inset-0 bg-[#de2b2b]/20 pointer-events-none z-0" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-2 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div className="space-y-4 max-w-2xl">
-          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase" style={{ fontFamily: "'Playfair Display', Georgia, serif" }}>
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight uppercase" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}>
             Adipozhi Menu
           </h2>
           <p className="text-lg sm:text-xl lg:text-2xl opacity-90 font-light leading-relaxed">

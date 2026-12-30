@@ -26,7 +26,7 @@ export const EventsModal: React.FC<EventsModalProps> = ({
             </span>
             <h2
               className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
             >
               What’s On at Adipozhi
             </h2>
@@ -51,7 +51,7 @@ export const EventsModal: React.FC<EventsModalProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#de2b2b]/10 text-[#de2b2b] flex items-center justify-center">
                 <Disc3 className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h4 className="text-base font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                 Resident DJs
               </h4>
               <p className="text-xs text-[#1a1a1a]/70">
@@ -63,7 +63,7 @@ export const EventsModal: React.FC<EventsModalProps> = ({
               <div className="w-10 h-10 rounded-full bg-[#de2b2b]/10 text-[#de2b2b] flex items-center justify-center">
                 <Music className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <h4 className="text-base font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                 Live Bands & Performers
               </h4>
               <p className="text-xs text-[#1a1a1a]/70">

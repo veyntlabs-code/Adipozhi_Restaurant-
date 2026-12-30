@@ -1,34 +1,22 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Outfit, Kaushan_Script, Sedgwick_Ave_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { AppShell } from '@/components/AppShell';
 
-const playfair = Playfair_Display({
+const playfair = localFont({
+  src: './fonts/playfair-display-latin.woff2',
   variable: '--font-playfair',
-  subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800', '900'],
+  weight: '400 900',
+  adjustFontFallback: 'Times New Roman',
 });
 
-const outfit = Outfit({
+const outfit = localFont({
+  src: './fonts/outfit-latin.woff2',
   variable: '--font-outfit',
-  subsets: ['latin'],
   display: 'swap',
-  weight: ['300', '400', '500', '600', '700', '800'],
-});
-
-const scriptFont = Kaushan_Script({
-  variable: '--font-script',
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400'],
-});
-
-const graffitiFont = Sedgwick_Ave_Display({
-  variable: '--font-graffiti',
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400'],
+  weight: '100 900',
+  adjustFontFallback: 'Arial',
 });
 
 export const metadata: Metadata = {
@@ -289,7 +277,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${outfit.variable} ${scriptFont.variable} ${graffitiFont.variable} antialiased`}
+      className={`${playfair.variable} ${outfit.variable} antialiased`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

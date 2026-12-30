@@ -195,7 +195,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
 
               <h1
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f8efdc]"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 ADIPOZHI FAMILY RESTAURANT — MENU
               </h1>
@@ -415,7 +415,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
                     {/* Dish Name */}
                     <h3
                       className="text-sm sm:text-xl font-bold text-[#1a1a1a] group-hover:text-[#de2b2b] transition-colors leading-snug"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                      style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                     >
                       {dish.name}
                     </h3>
@@ -592,7 +592,7 @@ export const RegularMenuPage: React.FC<RegularMenuPageProps> = ({
           </span>
           <h2
             className="text-3xl sm:text-4xl md:text-5xl font-bold"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             Delicious Food for the Whole Family
           </h2>

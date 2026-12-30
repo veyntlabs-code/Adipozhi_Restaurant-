@@ -71,7 +71,7 @@ export const PrivateRoomsModal: React.FC<PrivateRoomsModalProps> = ({
             </span>
             <h2
               className="text-2xl sm:text-3xl font-bold text-[#1a1a1a]"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
             >
               Private Rooms & Banquets
             </h2>
@@ -96,7 +96,7 @@ export const PrivateRoomsModal: React.FC<PrivateRoomsModalProps> = ({
                 <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-700 block">
                   Reference: <span className="font-mono text-emerald-900 bg-emerald-200/60 px-2 py-0.5 rounded">{confirmationCode}</span>
                 </span>
-                <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                <h3 className="text-2xl font-bold text-[#1a1a1a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                   Inquiry Sent on WhatsApp!
                 </h3>
               </div>
@@ -131,7 +131,7 @@ export const PrivateRoomsModal: React.FC<PrivateRoomsModalProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-white p-5 rounded-2xl border border-[#1a1a1a]/10 space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-base text-[#273e2a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <h4 className="font-bold text-base text-[#273e2a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                       Private Room 1
                     </h4>
                     <span className="text-[11px] font-semibold text-[#1a1a1a]/60">324 sq. ft.</span>
@@ -143,7 +143,7 @@ export const PrivateRoomsModal: React.FC<PrivateRoomsModalProps> = ({
 
                 <div className="bg-white p-5 rounded-2xl border border-[#1a1a1a]/10 space-y-2">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-base text-[#273e2a]" style={{ fontFamily: "'Playfair Display', serif" }}>
+                    <h4 className="font-bold text-base text-[#273e2a]" style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}>
                       Private Room 2 & Mezzanine
                     </h4>
                     <span className="text-[11px] font-semibold text-[#1a1a1a]/60">650+ sq. ft.</span>

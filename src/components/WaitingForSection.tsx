@@ -92,7 +92,7 @@ export const WaitingForSection: React.FC<WaitingForSectionProps> = ({
 
         <h2
           className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#de2b2b]"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
         >
           Taste the Authentic Flavours
         </h2>

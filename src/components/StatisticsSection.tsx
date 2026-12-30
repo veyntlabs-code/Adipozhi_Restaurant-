@@ -119,7 +119,7 @@ export const StatisticsSection: React.FC<StatisticsSectionProps> = ({
                   <div className="flex flex-col items-center justify-center z-10">
                     <span
                       className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#de2b2b] tracking-tight leading-none mb-2 drop-shadow-sm"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                      style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                     >
                       {stat.value}
                     </span>

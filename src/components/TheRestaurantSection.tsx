@@ -58,7 +58,7 @@ export const TheRestaurantSection: React.FC<TheRestaurantSectionProps> = ({
 
           <h2
             className="text-3xl sm:text-5xl font-bold tracking-tight text-[#f8efdc]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             Comfortable Dining in Monday Market
           </h2>
@@ -141,7 +141,7 @@ export const TheRestaurantSection: React.FC<TheRestaurantSectionProps> = ({
                     </span>
                     <h3
                       className="text-2xl sm:text-3xl font-bold text-[#f8efdc]"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                      style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                     >
                       {currentAtmosphere.name}
                     </h3>

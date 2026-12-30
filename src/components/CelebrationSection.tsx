@@ -168,7 +168,7 @@ export const CelebrationSection: React.FC<CelebrationSectionProps> = ({
           {/* Main Title */}
           <h2
             className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f8efdc] leading-tight"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             Celebrate Big in Our <span className="italic font-normal text-[#e5c98d]">Intimate</span> Spaces
           </h2>

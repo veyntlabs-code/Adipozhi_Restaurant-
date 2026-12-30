@@ -379,7 +379,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="relative pb-2">
                 <h1
                   className="text-[#f8efdc] leading-none"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                 >
                   <span className="block text-5xl sm:text-6xl md:text-7xl lg:text-[4.75rem] xl:text-[5.75rem] font-normal italic leading-[0.95] tracking-tight">
                     Every reason
@@ -398,7 +398,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-[#f8efdc]/90">
                   Adipozhi Family Restaurant Since 2026
                 </p>
-                <p className="text-sm sm:text-base md:text-lg text-[#f8efdc]/80 font-light leading-relaxed max-w-xl" style={{ fontFamily: "'Outfit', sans-serif" }}>
+                <p className="text-sm sm:text-base md:text-lg text-[#f8efdc]/80 font-light leading-relaxed max-w-xl" style={{ fontFamily: "var(--font-outfit), 'Outfit', sans-serif" }}>
                   In the heart of Monday Market, blending warmth, grandeur and togetherness in a vibrant and welcoming ambiance.
                 </p>
               </div>

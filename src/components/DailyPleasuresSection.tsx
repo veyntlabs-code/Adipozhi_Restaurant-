@@ -235,7 +235,7 @@ export const DailyPleasuresSection: React.FC<DailyPleasuresSectionProps> = ({
             </defs>
             <text
               className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider fill-white drop-shadow-lg"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               <textPath
                 href="#dailyPleasuresGrandArch"
@@ -342,13 +342,13 @@ export const DailyPleasuresSection: React.FC<DailyPleasuresSectionProps> = ({
                 >
                   <h3
                     className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white drop-shadow-md leading-tight"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                   >
                     {item.title}
                   </h3>
                   <p
                     className="text-sm sm:text-base md:text-lg italic text-white/95 font-serif leading-snug line-clamp-2"
-                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                   >
                     {item.headline}
                   </p>

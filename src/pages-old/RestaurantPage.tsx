@@ -116,7 +116,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
 
             <h1
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f8efdc] leading-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               ADIPOZHI FAMILY RESTAURANT
             </h1>
@@ -154,7 +154,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
           </span>
           <h2
             className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1a1a1a]"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
           >
             What Makes Adipozhi Truly Special
           </h2>
@@ -180,7 +180,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
                 </div>
                 <h3
                   className="text-lg font-bold text-[#1a1a1a]"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                 >
                   {val.title}
                 </h3>
@@ -202,7 +202,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
             </span>
             <h2
               className="text-3xl sm:text-4xl font-bold tracking-tight text-[#f8efdc]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               Explore Our Restaurant Spaces
             </h2>
@@ -264,7 +264,7 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({
 
                       <h3
                         className="text-2xl sm:text-3xl font-bold text-[#f8efdc]"
-                        style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                        style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                       >
                         {current.title}
                       </h3>

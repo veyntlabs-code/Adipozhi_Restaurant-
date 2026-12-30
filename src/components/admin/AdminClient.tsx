@@ -682,7 +682,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
             </div>
             <h1
               className="text-2xl font-bold tracking-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
             >
               Adipozhi Menu Admin
             </h1>
@@ -763,7 +763,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
             <div className="flex items-center gap-2.5">
               <h1
                 className="text-xl sm:text-2xl font-bold tracking-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 Adipozhi Menu Manager
               </h1>
@@ -947,7 +947,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
                   <div className="px-5 py-3.5 bg-[#fdfaf4] border-b border-[#1a1a1a]/10 flex items-center justify-between">
                     <h2
                       className="text-lg sm:text-xl font-bold text-[#1a1a1a]"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                      style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                     >
                       {cat.name}
                     </h2>
@@ -1111,7 +1111,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
             <div className="px-6 py-4 bg-[#fdfaf4] border-b border-[#1a1a1a]/10 flex items-center justify-between shrink-0">
               <h2
                 className="text-xl font-bold"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 {editingItemId ? 'Edit Dish' : 'Add New Dish'}
               </h2>
@@ -1602,7 +1602,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
               <div>
                 <h3
                   className="text-lg font-bold"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
                 >
                   Select Existing or Uploaded Image
                 </h3>
@@ -1716,7 +1716,7 @@ export const AdminClient: React.FC<AdminClientProps> = ({
             <div className="px-6 py-4 bg-[#fdfaf4] border-b border-[#1a1a1a]/10 flex items-center justify-between">
               <h2
                 className="text-xl font-bold"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                style={{ fontFamily: "var(--font-playfair), 'Playfair Display', Georgia, serif" }}
               >
                 Manage Categories
               </h2>

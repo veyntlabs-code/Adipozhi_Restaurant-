@@ -82,7 +82,7 @@ export const OnlineOrderDrawer: React.FC<OnlineOrderDrawerProps> = ({
                 <div>
                   <h2
                     className="text-lg font-bold text-[#1a1a1a] leading-none"
-                    style={{ fontFamily: "'Playfair Display', serif" }}
+                    style={{ fontFamily: "var(--font-playfair), 'Playfair Display', serif" }}
                   >
                     Order Online
                   </h2>
