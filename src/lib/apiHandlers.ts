@@ -1,6 +1,5 @@
 import 'server-only';
 import crypto from 'node:crypto';
-import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
@@ -18,21 +17,15 @@ import {
   listAvailableImages,
   MenuCategory,
   readMenuData,
+  readUploadedImage,
   resetMenuData,
-  UPLOADS_DIR,
+  resolveUploadImageMeta,
+  saveUploadedImage,
+  StorageConfigurationError,
   writeMenuData,
 } from '@/lib/menuStore';
 
 export const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB
-
-const EXT_TO_MIME: Record<string, string> = {
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
-  '.gif': 'image/gif',
-  '.avif': 'image/avif',
-};
 
 const MIME_TO_EXT: Record<string, string> = {
   'image/jpeg': '.jpg',
@@ -51,6 +44,15 @@ async function requireAdminSession() {
     };
   }
   return { session, unauthorized: null };
+}
+
+function formatStorageErrorResponse(err: unknown, fallbackMessage: string) {
+  if (err instanceof StorageConfigurationError) {
+    return NextResponse.json({ error: err.message }, { status: 503 });
+  }
+  const message =
+    err instanceof Error && err.message ? err.message : fallbackMessage;
+  return NextResponse.json({ error: message }, { status: 500 });
 }
 
 function sanitizeVariant(raw: unknown): PriceVariant | null {
@@ -184,31 +186,25 @@ export async function handlePublicMenuGet() {
 
 /** Serve a previously uploaded image file by validated basename. */
 export async function handleUploadGet(filename: string) {
-  if (!filename || !/^[a-zA-Z0-9._-]+$/.test(filename) || filename.includes('..')) {
-    return new Response('Invalid filename', { status: 400 });
+  const meta = resolveUploadImageMeta(filename);
+  if (!meta) {
+    return new Response('Invalid filename or unsupported file type', { status: 400 });
   }
 
-  const ext = path.extname(filename).toLowerCase();
-  const contentType = EXT_TO_MIME[ext];
-  if (!contentType) {
-    return new Response('Unsupported file type', { status: 400 });
-  }
-
-  const filePath = path.join(UPLOADS_DIR, path.basename(filename));
-  try {
-    const data = await fs.readFile(filePath);
-    return new Response(data, {
-      status: 200,
-      headers: {
-        'Content-Type': contentType,
-        'Content-Length': String(data.length),
-        'X-Content-Type-Options': 'nosniff',
-        'Cache-Control': 'public, max-age=31536000, immutable',
-      },
-    });
-  } catch {
+  const asset = await readUploadedImage(meta.safeFilename, meta.contentType);
+  if (!asset) {
     return new Response('Not found', { status: 404 });
   }
+
+  return new Response(new Uint8Array(asset.buffer), {
+    status: 200,
+    headers: {
+      'Content-Type': asset.contentType,
+      'Content-Length': String(asset.buffer.length),
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    },
+  });
 }
 
 /** Report the current admin authentication status. */
@@ -367,20 +363,7 @@ export async function handleAdminMenuPut(request: Request) {
     revalidatePath('/');
     return NextResponse.json(saved);
   } catch (err) {
-    const code = (err as NodeJS.ErrnoException)?.code;
-    if (code === 'EROFS' || code === 'EACCES' || code === 'EPERM') {
-      return NextResponse.json(
-        {
-          error:
-            'Storage directory is read-only in this deployment environment. Menu edits require a writable Node.js filesystem.',
-        },
-        { status: 500 }
-      );
-    }
-    return NextResponse.json(
-      { error: 'Failed to save menu changes.' },
-      { status: 500 }
-    );
+    return formatStorageErrorResponse(err, 'Failed to save menu changes.');
   }
 }
 
@@ -398,11 +381,8 @@ export async function handleAdminMenuPost(request: Request) {
     revalidatePath('/menus/regular');
     revalidatePath('/');
     return NextResponse.json(reset);
-  } catch {
-    return NextResponse.json(
-      { error: 'Failed to reset menu.' },
-      { status: 500 }
-    );
+  } catch (err) {
+    return formatStorageErrorResponse(err, 'Failed to reset menu.');
   }
 }
 
@@ -464,28 +444,14 @@ export async function handleAdminUploadPost(request: Request) {
     const uniqueSuffix = crypto.randomBytes(4).toString('hex');
     const filename = `${Date.now()}-${uniqueSuffix}-${safeBase}${MIME_TO_EXT[detectedMime]}`;
 
-    await fs.mkdir(UPLOADS_DIR, { recursive: true });
-    await fs.writeFile(path.join(UPLOADS_DIR, filename), buffer);
+    const url = await saveUploadedImage(filename, detectedMime, buffer);
 
     return NextResponse.json({
-      url: `/api/uploads/${filename}`,
+      url,
       filename,
       size: buffer.length,
     });
   } catch (err) {
-    const code = (err as NodeJS.ErrnoException)?.code;
-    if (code === 'EROFS' || code === 'EACCES' || code === 'EPERM') {
-      return NextResponse.json(
-        {
-          error:
-            'Upload directory is read-only in this deployment environment.',
-        },
-        { status: 500 }
-      );
-    }
-    return NextResponse.json(
-      { error: 'Failed to upload image.' },
-      { status: 500 }
-    );
+    return formatStorageErrorResponse(err, 'Failed to upload image.');
   }
 }
