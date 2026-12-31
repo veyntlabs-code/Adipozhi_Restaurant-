@@ -1968,7 +1968,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'ice-creams',
     price: 120,
     description: 'Exotic purple black currant ice cream with sweet and tangy berry swirls.',
-    image: '/menu 16-21/ICE CREAMS/Vanilla Rose Dessert Showcase.png',
+    image: '/menu card/blackcurrant.webp',
     tags: ['Chef Pick', 'Vegetarian'],
     isVeg: true
   }

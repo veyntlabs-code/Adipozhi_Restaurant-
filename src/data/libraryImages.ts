@@ -143,6 +143,7 @@ export const BUNDLED_LIBRARY_IMAGES: string[] = [
   "/menu card/555-chicken.jpg",
   "/menu card/adipozhi-special-poricha-kozhi.jpg",
   "/menu card/adipozhi-special-tikka.jpg",
+  "/menu card/blackcurrant.webp",
   "/menu card/ginger-lemon.jpg",
   "/menu card/grill-briyani.jpg",
   "/menu card/pineapple-lemon.jpg",

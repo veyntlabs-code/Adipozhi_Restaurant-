@@ -94,6 +94,10 @@ const LEGACY_IMAGE_UPDATES: Record<string, { from: string[]; to: string }> = {
     from: ['/menu 16-21/FRESH JUICE/Refreshing Pineapple Juice with Mint.png'],
     to: '/menu card/pineapple-lemon.jpg',
   },
+  'ice-black-current': {
+    from: ['/menu 16-21/ICE CREAMS/Vanilla Rose Dessert Showcase.png'],
+    to: '/menu card/blackcurrant.webp',
+  },
 };
 
 function migrateLegacyItemImages(items: MenuItem[]): MenuItem[] {
