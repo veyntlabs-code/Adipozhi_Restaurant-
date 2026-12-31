@@ -49,6 +49,74 @@ const UPLOAD_KEY_PREFIX = 'adipozhi:upload:';
 const UPLOADS_INDEX_KEY = 'adipozhi:uploads:index';
 
 const ALLOWED_IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif']);
+const VALID_BUNDLED_IMAGES = new Set<string>(BUNDLED_LIBRARY_IMAGES);
+const DEFAULT_IMAGE_BY_ID = new Map<string, string>(
+  MENU_ITEMS.filter((item) => item.image).map((item) => [item.id, item.image!])
+);
+
+const LEGACY_IMAGE_UPDATES: Record<string, { from: string[]; to: string }> = {
+  'biriyani-tandoori': {
+    from: ['/adipoo rest/Biryani/Steaming Country Chicken Biryani Feast.png'],
+    to: '/menu card/tandoori-briyani.jpg',
+  },
+  'biriyani-grill': {
+    from: ['/adipoo rest/Biryani/Dum Biryani Top Down.jpg'],
+    to: '/menu card/grill-briyani.jpg',
+  },
+  'spc-555-chicken': {
+    from: ['/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Nattukozhi Chukka Feast.png'],
+    to: '/menu card/555-chicken.jpg',
+  },
+  'spc-adipozhi-special-tikka': {
+    from: ['/images/food/food10.jpg'],
+    to: '/menu card/adipozhi-special-tikka.jpg',
+  },
+  'spc-poricha-kozhi': {
+    from: ['/adipoo rest/ARABIAN STARTERS/Smoky Tandoori Chicken Feast.png'],
+    to: '/menu card/adipozhi-special-poricha-kozhi.jpg',
+  },
+  'sha-roll': {
+    from: [
+      '/menu 16-21/SHAWARMA/Adipozhi Roll Shawarma Feast.jpg',
+      '/menu 16-21/PAROTTA VARIETIES/Adipozhi Stuffed Chicken Parotta Feast.png',
+    ],
+    to: '/menu card/roll-shawarma.jpg',
+  },
+  'sha-plate': {
+    from: ['/menu 16-21/PAROTTA VARIETIES/Golden Stuffed Flatbread with Curry.png'],
+    to: '/menu card/plate-shawarma.jpg',
+  },
+  'juc-ginger-lemon': {
+    from: ['/menu 16-21/MOJITO/Mint Lemonade Amid Roses.png'],
+    to: '/menu card/ginger-lemon.jpg',
+  },
+  'juc-pineapple-lemon': {
+    from: ['/menu 16-21/FRESH JUICE/Refreshing Pineapple Juice with Mint.png'],
+    to: '/menu card/pineapple-lemon.jpg',
+  },
+};
+
+function migrateLegacyItemImages(items: MenuItem[]): MenuItem[] {
+  return items.map((item) => {
+    if (!item || typeof item.image !== 'string') return item;
+
+    const legacy = LEGACY_IMAGE_UPDATES[item.id];
+    if (legacy && legacy.from.includes(item.image)) {
+      return { ...item, image: legacy.to };
+    }
+
+    const isBundledLocalPath =
+      item.image.startsWith('/') && !item.image.startsWith('/api/uploads/');
+    if (isBundledLocalPath && !VALID_BUNDLED_IMAGES.has(item.image)) {
+      const fallback = DEFAULT_IMAGE_BY_ID.get(item.id);
+      if (fallback) {
+        return { ...item, image: fallback };
+      }
+    }
+
+    return item;
+  });
+}
 const EXT_TO_MIME: Record<string, string> = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -185,7 +253,7 @@ function parseMenuJson(raw: string): MenuData | null {
   if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
     return {
       categories: normalizeCategories(parsed.categories),
-      items: parsed.items,
+      items: migrateLegacyItemImages(parsed.items),
     };
   }
   return null;
