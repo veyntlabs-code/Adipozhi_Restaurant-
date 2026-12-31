@@ -27,7 +27,7 @@ const MENU_ITEMS = [
   { title: 'Indian Breads', category: 'Hot from Tandoor', categoryId: 'indian-breads', image: '/menu 16-21/INDIAN BREADS/Steaming Butter Naan and Curry Feast.png' },
   { title: 'Special Items', category: 'Chef Signatures', categoryId: 'special-items', image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Chicken Maharaja Feast.jpg' },
   { title: 'Parotta Varieties', category: 'Flaky & Soft', categoryId: 'parotta-varieties', image: '/menu 16-21/PAROTTA VARIETIES/Adipozhi Parotta Feast.png' },
-  { title: 'Shawarma', category: 'Roasted & Wrapped', categoryId: 'shawarma', image: '/menu 16-21/SHAWARMA/Adipozhi Roll Shawarma Feast.jpg' },
+  { title: 'Shawarma', category: 'Roasted & Wrapped', categoryId: 'shawarma', image: '/menu card/roll-shawarma.jpg' },
   { title: 'Fresh Juice', category: 'Thirst Quenchers', categoryId: 'fresh-juice', image: '/menu 16-21/FRESH JUICE/Watermelon Mint Cooler with Roses.png' },
   { title: 'Mojitos', category: 'Cool & Minty', categoryId: 'mojitos', image: '/menu 16-21/MOJITO/Ruby Pomegranate Mint Cooler.png' },
   { title: 'Ice Creams', category: 'Sweet Finish', categoryId: 'ice-creams', image: '/menu 16-21/ICE CREAMS/Butterscotch Sundae at Adipozhi.png' },

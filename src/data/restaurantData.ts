@@ -1028,7 +1028,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'biriyanis',
     price: 290,
     description: 'Fragrant dum biryani rice crowned with smoky clay-tandoor roasted chicken, served with raita and rich salna.',
-    image: '/adipoo rest/Biryani/Steaming Country Chicken Biryani Feast.png',
+    image: '/menu card/tandoori-briyani.jpg',
     tags: ['Chef Pick', 'Specialty'],
     isVeg: false
   },
@@ -1068,7 +1068,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'biriyanis',
     price: 290,
     description: 'Aromatic dum biryani paired with juicy charcoal-grilled chicken leg, onion raita, and spiced salna.',
-    image: '/adipoo rest/Biryani/Dum Biryani Top Down.jpg',
+    image: '/menu card/grill-briyani.jpg',
     tags: ['Popular', 'Charcoal Grill'],
     isVeg: false
   },
@@ -1646,7 +1646,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'special-items',
     price: 250,
     description: 'Crispy boneless chicken strips tossed with fiery red chillies, curry leaves, garlic, and roasted aromatic spices.',
-    image: '/adipoo rest/NON-VEG STARTERS - CHICKEN/Adipozhi Nattukozhi Chukka Feast.png',
+    image: '/menu card/555-chicken.jpg',
     tags: ['Chef Special', 'Spicy'],
     isVeg: false
   },
@@ -1656,7 +1656,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'special-items',
     price: 450,
     description: 'Grand signature platter of chargrilled marinated chicken tikkas roasted over live embers with mint chutney and naan.',
-    image: '/images/food/food10.jpg',
+    image: '/menu card/adipozhi-special-tikka.jpg',
     tags: ['Signature', 'Chef Special'],
     isVeg: false
   },
@@ -1676,7 +1676,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'special-items',
     price: 550,
     description: 'Whole country-spiced crispy fried chicken marinated in secret Adipozhi masala, served piping hot for sharing.',
-    image: '/adipoo rest/ARABIAN STARTERS/Smoky Tandoori Chicken Feast.png',
+    image: '/menu card/adipozhi-special-poricha-kozhi.jpg',
     tags: ['House Special', 'Signature'],
     isVeg: false
   },
@@ -1762,7 +1762,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'shawarma',
     price: 80,
     description: 'Juicy slow-roasted chicken shavings wrapped in soft warm kuboos with creamy garlic toum and crisp veggies.',
-    image: '/menu 16-21/SHAWARMA/Adipozhi Roll Shawarma Feast.jpg',
+    image: '/menu card/roll-shawarma.jpg',
     tags: ['Popular', 'Arabian Wrap'],
     isVeg: false
   },
@@ -1772,7 +1772,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'shawarma',
     price: 150,
     description: 'Generous platter of tender spiced shawarma chicken served with toasted flatbread, garlic sauce, and salad.',
-    image: '/menu 16-21/PAROTTA VARIETIES/Golden Stuffed Flatbread with Curry.png',
+    image: '/menu card/plate-shawarma.jpg',
     tags: ['Bestseller', 'Filling'],
     isVeg: false
   },
@@ -1834,7 +1834,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'fresh-juice',
     price: 75,
     description: 'Zesty fresh lemon juice infused with soothing crushed ginger and chilled water.',
-    image: '/menu 16-21/MOJITO/Mint Lemonade Amid Roses.png',
+    image: '/menu card/ginger-lemon.jpg',
     tags: ['Refreshing', 'Vegetarian'],
     isVeg: true
   },
@@ -1844,7 +1844,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'fresh-juice',
     price: 100,
     description: 'Sweet tropical pineapple blended with tangy fresh lime for a crisp, revitalizing cooler.',
-    image: '/menu 16-21/FRESH JUICE/Refreshing Pineapple Juice with Mint.png',
+    image: '/menu card/pineapple-lemon.jpg',
     tags: ['Pure Fruit', 'Vegetarian'],
     isVeg: true
   },
